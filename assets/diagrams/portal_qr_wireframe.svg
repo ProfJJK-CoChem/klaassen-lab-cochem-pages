@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-labelledby="portal-title portal-desc">
+  <title id="portal-title">CU Chemistry Student Portal AES-256 Magic-QR &amp; Tab 5 Wireframe</title>
+  <desc id="portal-desc">Wireframe showing the Cumberland University Student Portal sign-in with AES-256 Magic-QR or 43-character Personal Access Key and authenticated Tab 5 CompChem Lab handoff.</desc>
+  <rect width="760" height="360" rx="14" fill="#0F172A"/>
+  <rect x="0" y="0" width="760" height="58" rx="14" fill="#7A0019"/>
+  <rect x="0" y="42" width="760" height="16" fill="#7A0019"/>
+  <text x="28" y="36" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="17" font-weight="800">CU Chemistry Student Portal · Pure-V8 AES-256-CTR-HMAC</text>
+  <rect x="576" y="16" width="160" height="26" rx="13" fill="#0F172A" fill-opacity="0.45" stroke="#C5A059"/>
+  <text x="656" y="33" text-anchor="middle" fill="#FDE68A" font-family="system-ui,sans-serif" font-size="11" font-weight="700">NO GOOGLE SSO NEEDED</text>
+
+  <!-- Left Card: Magic-QR Card -->
+  <rect x="28" y="80" width="330" height="252" rx="12" fill="#1E293B" stroke="#C5A059" stroke-width="1.3"/>
+  <text x="48" y="108" fill="#F8FAFC" font-family="system-ui,sans-serif" font-size="14" font-weight="800">Sign In: Magic-QR or 43-Char Key</text>
+  <text x="48" y="128" fill="#CBD5E1" font-family="system-ui,sans-serif" font-size="11.5">100% offline SVG QR for @students.cumberland.edu</text>
+  <!-- Stylized QR block -->
+  <rect x="48" y="144" width="96" height="96" rx="8" fill="#FFFFFF"/>
+  <rect x="56" y="152" width="24" height="24" fill="#0F172A"/><rect x="61" y="157" width="14" height="14" fill="#FFFFFF"/><rect x="65" y="161" width="6" height="6" fill="#0F172A"/>
+  <rect x="112" y="152" width="24" height="24" fill="#0F172A"/><rect x="117" y="157" width="14" height="14" fill="#FFFFFF"/><rect x="121" y="161" width="6" height="6" fill="#0F172A"/>
+  <rect x="56" y="208" width="24" height="24" fill="#0F172A"/><rect x="61" y="213" width="14" height="14" fill="#FFFFFF"/><rect x="65" y="217" width="6" height="6" fill="#0F172A"/>
+  <rect x="88" y="160" width="16" height="16" fill="#7A0019"/>
+  <rect x="88" y="184" width="12" height="12" fill="#0F172A"/>
+  <rect x="108" y="188" width="22" height="14" fill="#0F172A"/>
+  <rect x="92" y="212" width="18" height="18" fill="#0F172A"/>
+  <rect x="118" y="216" width="14" height="14" fill="#7A0019"/>
+
+  <text x="158" y="164" fill="#FDE68A" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">Personal Access Key</text>
+  <rect x="158" y="174" width="182" height="30" rx="6" fill="#0F172A" stroke="#475569"/>
+  <text x="166" y="193" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">•••••••••••••••••••••••</text>
+  <rect x="158" y="214" width="182" height="26" rx="6" fill="#7A0019"/>
+  <text x="249" y="231" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">Decrypt &amp; Enter Portal</text>
+  <text x="48" y="268" fill="#34D399" font-family="system-ui,sans-serif" font-size="11" font-weight="700">✓ Zero private Classroom links on public web</text>
+  <text x="48" y="288" fill="#94A3B8" font-family="system-ui,sans-serif" font-size="11">✓ Private per-student views &amp; returns</text>
+  <text x="48" y="308" fill="#94A3B8" font-family="system-ui,sans-serif" font-size="11">✓ NIST SP 800-38A / RFC 4231 verified</text>
+
+  <!-- Right Card: Authenticated Tabs -->
+  <rect x="380" y="80" width="352" height="252" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="400" y="108" fill="#38BDF8" font-family="system-ui,sans-serif" font-size="14" font-weight="800">Inside Portal · Tab 5: CompChem Lab</text>
+  <rect x="400" y="124" width="312" height="44" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="414" y="143" fill="#FDE68A" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">1. Protected Course Invite &amp; Team Handle</text>
+  <text x="414" y="159" fill="#CBD5E1" font-family="system-ui,sans-serif" font-size="10.5">Private assignment links unlocked only after auth</text>
+
+  <rect x="400" y="178" width="312" height="58" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="414" y="197" fill="#34D399" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">2. Upload Zero-PII Handoff ZIP (&lt;= 16 MiB)</text>
+  <text x="414" y="213" fill="#CBD5E1" font-family="system-ui,sans-serif" font-size="10.5">cochem.student-handoff/2 + .sha256 verified</text>
+  <text x="414" y="227" fill="#94A3B8" font-family="system-ui,sans-serif" font-size="10">Routed to CU Compute for CCSD(T) / ORCA 6.1.1</text>
+
+  <rect x="400" y="246" width="312" height="66" rx="8" fill="#064E3B" fill-opacity="0.45" stroke="#34D399"/>
+  <text x="414" y="266" fill="#A7F3D0" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">3. Download CoChem-ORACLE Verified Return</text>
+  <text x="414" y="283" fill="#ECFDF5" font-family="ui-monospace,monospace" font-size="10.5">&lt;handle&gt;__VERIFIED_RETURN.zip + HMAC</text>
+  <text x="414" y="300" fill="#CBD5E1" font-family="system-ui,sans-serif" font-size="10.5">Canonical ORCA outputs + TTU CP-FTMW reference</text>
+</svg>
