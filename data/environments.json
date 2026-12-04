@@ -1,0 +1,212 @@
+{
+  "default_env": "codespaces",
+  "environments": [
+    {
+      "id": "codespaces",
+      "tab_label": "1. GitHub Codespaces & Actions",
+      "short_label": "Codespaces & Actions",
+      "badge": "Recommended · Zero Local Install",
+      "badge_tone": "gold",
+      "audience": "All CU CHEM 312L & CHEM 490 students, educators, and zero-setup browser users",
+      "summary": "Run the entire open-source CoChem stack (PySCF 2.14.0, xTB, CREST 3.0.2, AIMNet2, TOPOS, TORQ, BENCH, GEOM, SCRIBE, SPCAT/SPFIT) directly in your web browser with zero local Python, WSL, or admin permissions required.",
+      "quota_funnel": {
+        "title": "Student GitHub Education Quota Funnel (Keep Every Job on Your Own Free Quota)",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Create Your Personal GitHub Account",
+            "detail": "Sign up at github.com/signup using your @students.cumberland.edu email address (or add it as a verified email to an existing personal GitHub account).",
+            "link_label": "Create GitHub Account",
+            "link_url": "https://github.com/signup"
+          },
+          {
+            "num": "02",
+            "title": "Apply for GitHub Student Developer Pack",
+            "detail": "Claim free GitHub Pro benefits including 180 Codespaces core-hours/month (vs. 120 free) and expanded storage for academic research.",
+            "link_label": "Apply at GitHub Education",
+            "link_url": "https://education.github.com/pack"
+          },
+          {
+            "num": "03",
+            "title": "Copy CoChem-BASE Into YOUR Personal Account",
+            "detail": "CHEM 312L: Click Fork and keep visibility Public + name CoChem-BASE (grants unlimited free GitHub Actions runner-minutes; required by M1 Rubric C4). CHEM 490: Click Use this template -> Create a new repository -> Private -> name CoChem-[target-molecule].",
+            "link_label": "Open ProfJJK-CoChem/CoChem-BASE",
+            "link_url": "https://github.com/ProfJJK-CoChem/CoChem-BASE"
+          },
+          {
+            "num": "04",
+            "title": "Launch Codespace, Port 8866 Voilà & Actions",
+            "detail": "Click Code -> Codespaces -> Create codespace on main (basicLinux32gb: ~12.85 min fresh cold boot; < 5 s warm resume via devcontainer-setup-sentinel.json). Port 8866 opens the CoChem Voilà dashboard automatically; use the Actions tab to run manual workflow_dispatch jobs.",
+            "link_label": "Manage Active Codespaces",
+            "link_url": "https://github.com/codespaces"
+          },
+          {
+            "num": "05",
+            "title": "Don't Burn Your Quota! Discipline Checklist",
+            "detail": "Confirm 30-min auto-idle timeout in GitHub Codespaces settings, always Stop your Codespace when finished (stopping never cancels a running Actions workflow), git push results first, and delete stale unused Codespaces to stay under the 15 GB/month free storage cap.",
+            "link_label": "Check Codespaces Billing & Idle",
+            "link_url": "https://github.com/settings/codespaces"
+          }
+        ]
+      },
+      "quota_checklist": [
+        "Set Codespaces default idle timeout to 30 minutes at github.com/settings/codespaces.",
+        "Always click '...' -> Stop codespace at github.com/codespaces after lab (2-core machine burns 2 core-hours per active hour).",
+        "Keep CHEM 312L forks Public so 6-shard GVPT2 (~310 runner-min) and BSSE runs use unlimited free public Actions minutes.",
+        "Commit and git push results/ and AI_Usage_Log.md before deleting old Codespaces to stay under the 15 GB/mo storage cap."
+      ],
+      "steps": [
+        {
+          "title": "Step 1 — Verify Your Pre-Provisioned Codespace Terminal",
+          "note": "No venv activation is needed: /home/vscode/CoChem_Artifacts/bin and ui-env/bin are already first on PATH.",
+          "code": "cochem-cli status --json\npython -c \"import cochem_base, pyscf, cochem_bench, cochem_scribe; print('PySCF', pyscf.__version__)\"\nwhich xtb crest spfit spcat topos cochem-torq cochem-bench cochem-geom cochem-scribe"
+        },
+        {
+          "title": "Step 2 — Launch or Re-Open Port 8866 Voilà Dashboard",
+          "note": "Port 8866 auto-launches once devcontainer-setup-sentinel.json completes. If you need to start or inspect it manually:",
+          "code": "python3 scripts/hosted_dashboard.py start --ensure-setup\n# Then open VS Code Ports panel -> click the globe icon next to Port 8866"
+        },
+        {
+          "title": "Step 3 — Upload an XYZ Input, Push to Your Fork, Then Manually Trigger GitHub Actions",
+          "note": "All CoChem GitHub Actions course workflows are strictly manual workflow_dispatch triggers (zero automatic push or schedule triggers). Upload via GitHub Web UI (examples/student_inputs/ -> Add file -> Upload files) or git push below, then open Actions -> Student conformers -> Run workflow.",
+          "code": "cp my_molecule.xyz examples/student_inputs/\ngit add examples/student_inputs/my_molecule.xyz\ngit commit -m \"Add starting geometry for M1 conformer search\"\ngit push\n# Then in your browser: Actions tab -> Student conformers -> Run workflow (manual workflow_dispatch)"
+        },
+        {
+          "title": "Step 4 — Verify Your Downloaded Student Handoff Bundle & FactLedger",
+          "note": "Run fail-closed SHA-256 verification before submitting to Canvas & CU Student Portal Tab 5.",
+          "code": "python scripts/fact_ledger.py --verify results/FactLedger.json\npython student/handoff.py path/to/CoChem-bundle.zip \\\n  --sidecar path/to/CoChem-bundle.zip.sha256 \\\n  --stage ./received"
+        }
+      ],
+      "caveat": "Course Rule: CHEM 312L & CHEM 490 students do NOT install local Python/WSL, do NOT use Google Colab directly, and never enter ORCA/CFOUR licenses. Canonical CCSD(T) and >= 8 heavy-atom ORCA jobs route through Dr. Klaassen's Student <-> Professor Handoff.",
+      "screenshot_slot_id": "SS-01",
+      "video_slot_id": "VID-CS-01"
+    },
+    {
+      "id": "wsl",
+      "tab_label": "2. Local Windows (WSL2)",
+      "short_label": "Windows (WSL2)",
+      "badge": "Windows 10/11 · Researchers & Maintainers",
+      "badge_tone": "maroon",
+      "audience": "Department workstations, external researchers, and developers running Windows with Ubuntu WSL2",
+      "summary": "Install Ubuntu under Windows Subsystem for Linux (WSL2) to run native Linux quantum chemistry binaries (xTB, CREST 3.0.2, PySCF 2.14.0, AIMNet2, MACE) with optional NVIDIA RTX CUDA acceleration for MLFF quenching.",
+      "steps": [
+        {
+          "title": "Step 1 — Enable WSL2 & Install Ubuntu 24.04 (Windows PowerShell as Administrator)",
+          "note": "Reboot once if prompted after enabling WSL2, then launch the Ubuntu terminal.",
+          "code": "wsl --install -d Ubuntu-24.04\nwsl --set-default-version 2"
+        },
+        {
+          "title": "Step 2 — Install System Build Tools & Miniforge/uv Inside WSL2 Ubuntu",
+          "note": "Keep your clone inside the native Linux filesystem (~/src) rather than /mnt/c for 5-10x faster disk I/O.",
+          "code": "sudo apt update && sudo apt install -y git curl build-essential gfortran pkg-config\ncurl -LsSf https://astral.sh/uv/install.sh | sh\nmkdir -p ~/src && cd ~/src\ngit clone https://github.com/ProfJJK-CoChem/CoChem-BASE.git\ncd CoChem-BASE"
+        },
+        {
+          "title": "Step 3 — Provision Python 3.12 Environment & Open Engines (xTB, CREST, PySCF, AIMNet2)",
+          "note": "Place virtual environments and CoChem artifacts outside the Git checkout directory.",
+          "code": "python3.12 -m venv ~/cochem-env\nsource ~/cochem-env/bin/activate\npython -m pip install --upgrade pip\npython -m pip install -e '.[dev,ui,catalog,symmetry,scribe]'\ncochem-cli setup --all --artifact-dir ~/CoChem_Artifacts\ncochem-cli status --json"
+        },
+        {
+          "title": "Step 4 — Run First Open-Engine Verification Job & Launch Voilà UI",
+          "note": "Verify xTB + CREST 3.0.2 + PySCF end-to-end, or start the interactive Voilà browser app on localhost:8866.",
+          "code": "xtb examples/student_inputs/ethanol.xyz --opt tight --gfn 2\ncrest examples/student_inputs/ethanol.xyz --gfn2 --legacy --xnam \"$(which xtb)\" --nocross -T 4\n./Launch_CoChem_Mac_Linux.sh"
+        }
+      ],
+      "caveat": "Optional BYO Licensed Engines: Authorized academic users with their own ORCA 6.1.1 license may install Linux ORCA inside WSL2 and point CoChem's local engine path to it. CoChem never bundles or redistributes proprietary ORCA binaries.",
+      "video_slot_id": "VID-WSL-01"
+    },
+    {
+      "id": "linux",
+      "tab_label": "3. Local Linux",
+      "short_label": "Local Linux",
+      "badge": "Native Workstation · CPU & RTX CUDA",
+      "badge_tone": "slate",
+      "audience": "Linux research workstations, GPU nodes for MACE/OrbMol MLFFs, and Docker users",
+      "summary": "First-class native execution on Ubuntu/Debian/Rocky Linux with multi-core OpenMP CPU scaling for PySCF/CREST and native CUDA GPU acceleration for MACE-OMOL, OrbMol-v2, and AIMNet2-2025 jiggle-quench sweeps.",
+      "steps": [
+        {
+          "title": "Step 1 — Clone CoChem-BASE & Inspect Hardware (CPU Cores + CUDA GPU)",
+          "note": "Verify NVIDIA driver/CUDA visibility if running GPU-accelerated MLFF quenching.",
+          "code": "git clone https://github.com/ProfJJK-CoChem/CoChem-BASE.git\ncd CoChem-BASE\nnproc && free -h\ncommand -v nvidia-smi >/dev/null && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || echo \"CPU-only host detected\""
+        },
+        {
+          "title": "Step 2 — Bootstrap Native Python 3.12 Environment & Modules",
+          "note": "Requires ~50 GB free disk for full workstation artifacts (or use a bounded artifact profile).",
+          "code": "python3.12 -m venv ~/cochem-env\nsource ~/cochem-env/bin/activate\npython -m pip install -e '.[dev,ui,catalog,symmetry,scribe]'\npython3 scripts/bootstrap_environment.py\ncochem-cli setup --all --artifact-dir ~/CoChem_Artifacts"
+        },
+        {
+          "title": "Step 3 — Launch an MLFF Jiggle-Quench or Open DFT Job",
+          "note": "Set OMP_NUM_THREADS explicitly to match your physical core allocation.",
+          "code": "export OMP_NUM_THREADS=8\ncochem-cli status --json\ntopos doctor && cochem-torq doctor\npython -m cochem_base.cli run --help"
+        },
+        {
+          "title": "Step 4 — Optional Containerized Reproducible Run (Docker)",
+          "note": "Use the repo devcontainer/Dockerfile when strict host isolation is preferred.",
+          "code": "docker build -f .devcontainer/Dockerfile -t cochem-base:local .\ndocker run --rm -it -p 8866:8866 -v \"$PWD/results:/workspace/results\" cochem-base:local"
+        }
+      ],
+      "caveat": "GPU MLFF Note: MACE-OMOL and OrbMol-v2 achieve >20x speedups on NVIDIA RTX/A100 GPUs compared to CPU. Always run harmonic frequency screening (n_imag == 0) before accepting quenched conformers.",
+      "video_slot_id": "VID-LNX-01"
+    },
+    {
+      "id": "hpc",
+      "tab_label": "4. Local + HPC (SLURM)",
+      "short_label": "Local + HPC (SLURM)",
+      "badge": "Cluster Scale · CoChem-NODE Public",
+      "badge_tone": "maroon",
+      "audience": "University HPC cluster users running multi-node conformational sweeps, GVPT2 shards, or BYO ORCA/CFOUR",
+      "summary": "Prepare inputs, sanity-check geometries, and verify FactLedgers locally, then hand off heavy conformational or quantum calculations to an academic SLURM cluster using open sbatch templates or the public CoChem-NODE bridge.",
+      "steps": [
+        {
+          "title": "Step 1 — Stage Verified Inputs Locally & Sync to Cluster Scratch",
+          "note": "Clone ProfJJK-CoChem/CoChem-NODE (Public · Apache-2.0) to automate SLURM packaging and remote queue recovery, or use standard rsync + sbatch below.",
+          "code": "mkdir -p hpc_stage/complex_run\ncp examples/student_inputs/hcooh_h2s.xyz hpc_stage/complex_run/\nrsync -avz hpc_stage/complex_run/ user@cluster.university.edu:/scratch/$USER/complex_run/"
+        },
+        {
+          "title": "Step 2 — Generic Open-Engine SLURM Submission Script (run_cochem.sbatch)",
+          "note": "Replace partition/account names with your institution's SLURM configuration. Load your cluster's BYO ORCA/CFOUR module only if licensed.",
+          "code": "#!/bin/bash\n#SBATCH --job-name=cochem_crest_pyscf\n#SBATCH --nodes=1\n#SBATCH --ntasks=1\n#SBATCH --cpus-per-task=16\n#SBATCH --mem=32G\n#SBATCH --time=06:00:00\n#SBATCH --output=cochem_%j.out\n\nmodule purge\nsource ~/cochem-env/bin/activate\nexport OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK\nexport OPENBLAS_NUM_THREADS=1\n\ncd $SLURM_SUBMIT_DIR\ncrest hcooh_h2s.xyz --gfn2 --nci --legacy --xnam \"$(which xtb)\" --nocross -T $SLURM_CPUS_PER_TASK"
+        },
+        {
+          "title": "Step 3 — Submit, Monitor Queue & Retrieve Verified Outputs",
+          "note": "Inspect cluster job health with squeue/sacct, then pull results back for CoChem-BENCH / FactLedger auditing.",
+          "code": "sbatch run_cochem.sbatch\nsqueue -u $USER\n# Once COMPLETED, pull results back to your local machine:\nrsync -avz user@cluster.university.edu:/scratch/$USER/complex_run/ ./results/complex_run/"
+        },
+        {
+          "title": "Step 4 — Local Provenance Verification After Retrieval",
+          "note": "Hash retrieved outputs into a tamper-evident FactLedger before citing energies or rotational constants.",
+          "code": "python scripts/fact_ledger.py \\\n  --artifacts results/complex_run/crest_conformers.xyz results/complex_run/cochem_*.out \\\n  --output-json results/FactLedger.json \\\n  --output-md results/FactLedger.md\npython scripts/fact_ledger.py --verify results/FactLedger.json"
+        }
+      ],
+      "caveat": "BYO HPC Module Note: Academic clusters with site-wide ORCA or CFOUR modules can invoke them via `module load orca` inside your sbatch script, then parse returned logs locally with `cochem-bench parse-orca`.",
+      "video_slot_id": "VID-HPC-01"
+    },
+    {
+      "id": "macos",
+      "tab_label": "5. Local macOS",
+      "short_label": "Local macOS",
+      "badge": "Apple Silicon (M1–M4) · Local Open Engines",
+      "badge_tone": "slate",
+      "audience": "Faculty, collaborators, and researchers on macOS laptops",
+      "summary": "Run lightweight open-source CoChem tools (xTB, PySCF, CoChem-BENCH, CoChem-GEOM, CoChem-SCRIBE, and CPU/MPS MACE inference) natively on Apple Silicon via Homebrew and Miniforge.",
+      "steps": [
+        {
+          "title": "Step 1 — Install Homebrew, Xcode CLI Tools & Miniforge (Apple Silicon)",
+          "note": "Use native arm64 Miniforge rather than x86_64 Rosetta emulators for optimal BLAS performance.",
+          "code": "xcode-select --install\nbrew install git wget gfortran\nbrew install --cask miniforge\nconda init zsh"
+        },
+        {
+          "title": "Step 2 — Create Conda Environment & Clone CoChem-BASE",
+          "note": "Install xtb and crest from conda-forge, then install CoChem-BASE in editable mode.",
+          "code": "conda create -n cochem-mac python=3.12 xtb crest -c conda-forge -y\nconda activate cochem-mac\ngit clone https://github.com/ProfJJK-CoChem/CoChem-BASE.git\ncd CoChem-BASE\npython -m pip install -e '.[ui,catalog,symmetry,scribe]'"
+        },
+        {
+          "title": "Step 3 — Run Open-Engine Quick Check & Launch Local Dashboard",
+          "note": "PySCF and xTB run cleanly on Apple Silicon CPU; MACE models can use CPU or PyTorch MPS (verify numerical parity against CPU).",
+          "code": "xtb examples/student_inputs/ethanol.xyz --opt tight --gfn 2\npython -c \"import pyscf; print('PySCF ready:', pyscf.__version__)\"\n./Launch_CoChem_Mac_Linux.sh"
+        }
+      ],
+      "caveat": "macOS Caveats: Large 6-shard GVPT2 anharmonic jobs, multi-thousand-frame MLFF quenches, and CREST NCI sweeps heat laptops quickly and lack NVIDIA CUDA. For heavy jobs or classroom CURE assignments, prefer Tab 1 (GitHub Codespaces & Actions) or Tab 4 (HPC SLURM).",
+      "video_slot_id": "VID-MAC-01"
+    }
+  ]
+}

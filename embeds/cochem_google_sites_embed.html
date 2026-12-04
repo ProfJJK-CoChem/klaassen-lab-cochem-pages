@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoChem Ecosystem, 5-Environment Guides &amp; CU Student Hub · Barely Bound Lab</title>
+<meta name="description" content="Explore the ProfJJK-CoChem open-engine quantum chemistry ecosystem, 5-environment job launch guides, and Cumberland University student course hub.">
+<style>
+/* Barely Bound Lab · Cumberland University CoChem Web Stylesheet
+ * Palette: Cumberland Maroon (#7A0019), Deep Crimson (#580012), Gold (#C5A059 / #E5C17B),
+ * Laboratory Slate (#0F172A / #1E293B) & Crisp Canvas (#F8F9FB / #FFFFFF).
+ * Zero external CDN dependencies · WCAG AA contrast verified · Google Sites embed safe.
+ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --cu-maroon: #7A0019;
+  --cu-maroon-dark: #580012;
+  --cu-maroon-light: #9B112B;
+  --cu-maroon-tint: #FDF2F4;
+  --cu-gold: #C5A059;
+  --cu-gold-bright: #E5C17B;
+  --cu-gold-dark: #7A5612;
+  --cu-gold-tint: #FEF9EC;
+  --slate-950: #020617;
+  --slate-900: #0F172A;
+  --slate-800: #1E293B;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748B;
+  --slate-300: #CBD5E1;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --bg-canvas: #F8F9FB;
+  --surface: #FFFFFF;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --emerald-dark: #065F46;
+  --emerald-bg: #ECFDF5;
+  --emerald-border: #6EE7B7;
+  --sky-dark: #075985;
+  --sky-bg: #F0F9FF;
+  --sky-border: #7DD3FC;
+  --amber-dark: #92400E;
+  --amber-bg: #FFFBEB;
+  --amber-border: #FCD34D;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.16);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--cu-maroon);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--cu-maroon-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cu-maroon);
+  outline-offset: 2px;
+}
+
+.site-nav :focus-visible,
+.hero :focus-visible,
+.funnel-box :focus-visible,
+.code-wrap :focus-visible,
+.video-slot :focus-visible,
+.portal-banner :focus-visible,
+.section-dark :focus-visible,
+.site-footer :focus-visible,
+.lightbox-dialog :focus-visible {
+  outline: 3px solid #F3D27A;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--cu-maroon);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  font-weight: 700;
+  z-index: 1000;
+  text-decoration: none;
+  border-radius: 0 0 8px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Top Navigation Bar */
+.site-nav {
+  background: var(--slate-900);
+  color: #FFFFFF;
+  border-bottom: 3px solid var(--cu-gold);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.site-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+.brand-link:hover {
+  color: var(--cu-gold-bright);
+}
+
+.brand-crest {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  font-size: 0.75rem;
+  color: var(--cu-gold-bright);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.nav-link.active {
+  background: var(--cu-maroon);
+  color: #FFFFFF;
+  border: 1px solid var(--cu-gold);
+}
+
+/* Hero Banner */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #0F172A 0%, #3A0714 55%, #0F172A 100%);
+  color: #FFFFFF;
+  overflow: hidden;
+  padding: 56px 0 48px;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(15, 23, 42, 0.92) 0%, rgba(88, 0, 18, 0.78) 55%, rgba(15, 23, 42, 0.88) 100%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--cu-gold-bright);
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(229, 193, 123, 0.45);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(1.9rem, 3.6vw, 2.95rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  max-width: 900px;
+}
+
+.hero-lead {
+  margin: 0 0 26px;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: #E2E8F0;
+  max-width: 780px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-metric {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.hero-metric-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--cu-gold-bright);
+  line-height: 1.2;
+}
+
+.hero-metric-lbl {
+  font-size: 0.8rem;
+  color: #CBD5E1;
+  margin-top: 4px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--cu-maroon);
+  color: #FFFFFF;
+  border-color: var(--cu-gold);
+}
+
+.btn-primary:hover {
+  background: var(--cu-maroon-dark);
+  color: #FFFFFF;
+}
+
+.btn-gold {
+  background: var(--cu-gold-bright);
+  color: var(--slate-900);
+  border-color: var(--cu-gold);
+}
+
+.btn-gold:hover {
+  background: #F3D598;
+  color: var(--slate-900);
+}
+
+.btn-outline-light {
+  background: rgba(15, 23, 42, 0.55);
+  color: #FFFFFF;
+  border-color: rgba(226, 232, 240, 0.45);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  color: var(--cu-maroon);
+  border-color: var(--cu-maroon);
+}
+
+.btn-outline:hover {
+  background: var(--cu-maroon-tint);
+  color: var(--cu-maroon-dark);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+/* Sections */
+.section {
+  padding: 48px 0;
+}
+
+.section-alt {
+  background: #FFFFFF;
+  border-top: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.section-dark {
+  background: var(--slate-900);
+  color: #F8FAFC;
+}
+
+.section-header {
+  margin-bottom: 26px;
+}
+
+.section-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cu-maroon);
+  margin-bottom: 6px;
+}
+
+.section-dark .section-kicker {
+  color: var(--cu-gold-bright);
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.section-desc {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 820px;
+  font-size: 1rem;
+}
+
+.section-dark .section-desc {
+  color: #CBD5E1;
+}
+
+/* Cards & Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-interactive {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--cu-gold);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--slate-900);
+  line-height: 1.3;
+}
+
+.card-text {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--slate-700);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  width: fit-content;
+}
+
+.badge-public {
+  background: var(--emerald-bg);
+  color: var(--emerald-dark);
+  border: 1px solid var(--emerald-border);
+}
+
+.badge-pending {
+  background: var(--amber-bg);
+  color: var(--amber-dark);
+  border: 1px solid var(--amber-border);
+}
+
+.badge-maroon {
+  background: var(--cu-maroon-tint);
+  color: var(--cu-maroon);
+  border: 1px solid #F5B8C4;
+}
+
+.badge-gold {
+  background: var(--cu-gold-tint);
+  color: var(--cu-gold-dark);
+  border: 1px solid var(--cu-gold);
+}
+
+.badge-sky {
+  background: var(--sky-bg);
+  color: var(--sky-dark);
+  border: 1px solid var(--sky-border);
+}
+
+.badge-dark {
+  background: var(--slate-800);
+  color: #F8FAFC;
+  border: 1px solid var(--slate-600);
+}
+
+/* Callout Boxes */
+.callout {
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  border-left: 5px solid var(--cu-maroon);
+  background: var(--cu-maroon-tint);
+  color: var(--slate-900);
+  margin: 20px 0;
+}
+
+.callout-gold {
+  border-left-color: var(--cu-gold-dark);
+  background: var(--cu-gold-tint);
+}
+
+.callout-dark {
+  background: var(--slate-900);
+  color: #F8FAFC;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  border-left: 5px solid var(--cu-gold-bright);
+}
+
+.callout-title {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.callout p {
+  margin: 0;
+  font-size: 0.93rem;
+}
+
+/* Diagram Frame */
+.diagram-frame {
+  background: var(--slate-900);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  box-shadow: var(--shadow-md);
+  margin: 20px 0;
+}
+
+.diagram-frame svg,
+.diagram-frame img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.diagram-caption {
+  font-size: 0.84rem;
+  color: #CBD5E1;
+  margin-top: 10px;
+  padding: 0 6px;
+}
+
+/* Filter Pills */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.pill-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--slate-300);
+  background: #FFFFFF;
+  color: var(--slate-700);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--cu-maroon);
+  color: var(--cu-maroon);
+}
+
+.pill-btn.active,
+.pill-btn[aria-pressed="true"],
+.pill-btn[aria-selected="true"] {
+  background: var(--cu-maroon);
+  color: #FFFFFF;
+  border-color: var(--cu-maroon);
+}
+
+.repo-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.repo-cli {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--slate-100);
+  color: var(--slate-800);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--slate-200);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag-item {
+  font-size: 0.76rem;
+  background: var(--slate-100);
+  color: var(--slate-700);
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* 5-Environment ARIA Tabs */
+.env-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 2px solid var(--slate-200);
+  padding-bottom: 12px;
+  margin-bottom: 22px;
+}
+
+.env-tab {
+  padding: 10px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--slate-300);
+  background: #FFFFFF;
+  color: var(--slate-800);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.env-tab:hover {
+  border-color: var(--cu-maroon);
+  background: var(--cu-maroon-tint);
+}
+
+.env-tab[aria-selected="true"] {
+  background: var(--cu-maroon);
+  color: #FFFFFF;
+  border-color: var(--cu-maroon);
+  box-shadow: 0 3px 10px rgba(122, 0, 25, 0.24);
+}
+
+.env-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.env-panel[hidden] {
+  display: none;
+}
+
+.env-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+/* Funnel Steps Grid */
+.funnel-box {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius-md);
+  padding: 22px;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  margin: 18px 0 24px;
+}
+
+.funnel-box h3 {
+  margin: 0 0 14px;
+  color: var(--cu-gold-bright);
+  font-size: 1.12rem;
+}
+
+.funnel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.funnel-step {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.funnel-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cu-maroon);
+  border: 1px solid var(--cu-gold-bright);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.funnel-step h4 {
+  margin: 0;
+  font-size: 0.96rem;
+  color: #FFFFFF;
+}
+
+.funnel-step p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #CBD5E1;
+  flex: 1;
+}
+
+.funnel-step a {
+  color: var(--cu-gold-bright);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Code Blocks with 1-Click Copy */
+.step-block {
+  margin: 18px 0;
+}
+
+.step-block h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: var(--slate-900);
+}
+
+.step-note {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: var(--slate-600);
+}
+
+.code-wrap {
+  background: var(--slate-900);
+  border: 1px solid #334155;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  background: #1E293B;
+  border-bottom: 1px solid #334155;
+  font-size: 0.75rem;
+  color: #CBD5E1;
+  font-family: var(--font-mono);
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cu-maroon);
+  color: #FFFFFF;
+  border: 1px solid var(--cu-gold);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.copy-btn:hover {
+  background: var(--cu-maroon-light);
+}
+
+.copy-btn.copied {
+  background: #065F46;
+  border-color: #34D399;
+}
+
+.copy-btn.copy-failed {
+  background: #991B1B;
+  border-color: #FCA5A5;
+}
+
+.code-wrap pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #F1F5F9;
+}
+
+/* Student Portal Banner & Course Hub */
+.portal-banner {
+  background: linear-gradient(125deg, #580012 0%, #7A0019 52%, #1E293B 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  border: 2px solid var(--cu-gold);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 780px) {
+  .portal-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+.portal-banner h3 {
+  margin: 6px 0 10px;
+  font-size: 1.35rem;
+  color: #FFFFFF;
+}
+
+.portal-banner p {
+  margin: 0;
+  color: #F1F5F9;
+  font-size: 0.95rem;
+}
+
+.lock-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FEF3C7;
+  color: #78350F;
+  border: 1px solid #F59E0B;
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.course-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.course-select {
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--cu-maroon);
+  background: #FFFFFF;
+  color: var(--slate-900);
+  font-weight: 700;
+  font-size: 0.92rem;
+  min-width: 260px;
+}
+
+.checklist {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checklist li {
+  color: var(--slate-800);
+  font-size: 0.93rem;
+}
+
+/* Video Slot Card */
+.video-slot {
+  background: var(--slate-900);
+  color: #F8FAFC;
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.video-slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.video-shot-id {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--cu-gold-bright);
+  background: rgba(122, 0, 25, 0.75);
+  border: 1px solid var(--cu-gold);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.video-placeholder-stage {
+  background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+  border: 1px dashed rgba(229, 193, 123, 0.55);
+  border-radius: 10px;
+  padding: 22px 16px;
+  text-align: center;
+}
+
+.video-play-circle {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: var(--cu-maroon);
+  border: 2px solid var(--cu-gold-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 1.1rem;
+}
+
+.video-iframe-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000000;
+}
+
+.video-iframe-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Benchmark Explorer (Page 2) */
+.bench-toggle-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.bench-btn {
+  padding: 11px 20px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--slate-300);
+  background: #FFFFFF;
+  color: var(--slate-900);
+  font-weight: 800;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.bench-btn.active {
+  background: var(--cu-maroon);
+  color: #FFFFFF;
+  border-color: var(--cu-maroon);
+  box-shadow: 0 4px 12px rgba(122, 0, 25, 0.25);
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.kpi-card {
+  background: var(--slate-900);
+  color: #FFFFFF;
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  border-left: 4px solid var(--cu-gold-bright);
+}
+
+.kpi-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cu-gold-bright);
+  font-weight: 700;
+}
+
+.kpi-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 4px 0;
+}
+
+.kpi-sub {
+  font-size: 0.8rem;
+  color: #CBD5E1;
+}
+
+.data-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 11px 14px;
+  background: var(--slate-100);
+  color: var(--slate-900);
+  font-weight: 800;
+  border-bottom: 2px solid var(--slate-200);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--slate-200);
+  vertical-align: middle;
+}
+
+.data-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.bar-track {
+  width: 100%;
+  min-width: 110px;
+  height: 11px;
+  background: var(--slate-200);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cu-maroon);
+  transition: width 0.35s ease;
+}
+
+.bar-fill.dft { background: #0F766E; }
+.bar-fill.mlff_top { background: #7A0019; }
+.bar-fill.mlff_mid { background: #B45309; }
+.bar-fill.semi { background: #475569; }
+.bar-fill.warn { background: #B91C1C; }
+.bar-fill.time { background: #1D4ED8; }
+
+/* Figure Gallery & Lightbox */
+.figure-card {
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.figure-thumb-btn {
+  padding: 0;
+  border: 0;
+  background: #0F172A;
+  cursor: zoom-in;
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.figure-thumb-btn:focus-visible {
+  outline: 3px solid var(--cu-maroon);
+  outline-offset: -3px;
+}
+
+.figure-thumb-btn img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #FFFFFF;
+  transition: transform 0.2s ease;
+}
+
+.figure-thumb-btn:hover img {
+  transform: scale(1.02);
+}
+
+.zoom-pill {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #FDE68A;
+  border: 1px solid var(--cu-gold);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.figure-body {
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.9);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-dialog {
+  background: #0F172A;
+  color: #F8FAFC;
+  border: 1px solid var(--cu-gold);
+  border-radius: var(--radius-lg);
+  max-width: 1040px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+}
+
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  background: #FFFFFF;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+/* Case Study Pattern Grid */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 20px;
+}
+
+.case-phase {
+  background: var(--slate-100);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+}
+
+.case-phase-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cu-maroon);
+  margin-bottom: 3px;
+}
+
+/* Engineering Rules Strip */
+.rules-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.rule-card {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.rule-code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--cu-gold-bright);
+  margin-bottom: 6px;
+}
+
+.rule-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #FFFFFF;
+}
+
+.rule-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: #CBD5E1;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--slate-950);
+  color: #CBD5E1;
+  border-top: 3px solid var(--cu-gold);
+  padding: 32px 0;
+  font-size: 0.86rem;
+}
+
+.site-footer a {
+  color: var(--cu-gold-bright);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div id="a11y-live" class="sr-only" aria-live="polite"></div>
+<header class="site-nav" style="position:static;"><div class="container site-nav-inner"><div class="brand-link"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/figures/01_cumberland_crest.png" alt="Cumberland University Crest" class="brand-crest"><div><div class="brand-title">Barely Bound Lab · CoChem</div><div class="brand-sub">Cumberland University Chemistry</div></div></div><nav class="nav-links" aria-label="Section links"><a class="nav-link" href="https://sites.google.com/view/klaassen-lab" target="_blank" rel="noopener noreferrer">Klaassen Lab Home &#8599;</a><a class="nav-link" href="https://github.com/ProfJJK-CoChem" target="_blank" rel="noopener noreferrer">ProfJJK-CoChem GitHub &#8599;</a></nav></div></header>
+<main id="main-content">
+
+<section class="hero">
+  <img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/figures/22_bg_hero_multiwfn_orbital_banner.png" alt="" class="hero-bg-img" aria-hidden="true">
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="container hero-content">
+    <div class="hero-eyebrow">ProfJJK-CoChem · Open-Engine Computational Chemistry</div>
+    <h1>CoChem Ecosystem, 5-Environment Job Guides &amp; CU Student Hub</h1>
+    <p class="hero-lead">Modular, reproducible quantum chemistry built around <strong>CoChem-BASE</strong> and 10 specialized open-source modules. Launch calculations in your browser with GitHub Codespaces &amp; Actions, or deploy natively on WSL2, Linux, HPC SLURM, and macOS.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#environments">Jump to 5-Environment Setup &darr;</a>
+      <a class="btn btn-outline-light" href="#student-hub">CU Student Portal &amp; Courses &darr;</a>
+      <a class="btn btn-outline-light" href="https://github.com/ProfJJK-CoChem/CoChem-BASE" target="_blank" rel="noopener noreferrer">ProfJJK-CoChem/CoChem-BASE &#8599;</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="hero-metric"><div class="hero-metric-val">CoChem-BASE</div><div class="hero-metric-lbl">Port 8866 Voilà UI · PySCF 2.14.0 · xTB · CREST 3.0.2</div></div>
+      <div class="hero-metric"><div class="hero-metric-val">~12.85 min / &lt;5 s</div><div class="hero-metric-lbl">Measured Codespace cold boot vs. sentinel warm resume</div></div>
+      <div class="hero-metric"><div class="hero-metric-val">11 Public Repos</div><div class="hero-metric-lbl">Zero proprietary binaries redistributed · BYO licensed boundary</div></div>
+      <div class="hero-metric"><div class="hero-metric-val">AES-256 Portal</div><div class="hero-metric-lbl">Magic-QR / 43-char Key sign-in · Zero private URLs leaked</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ecosystem">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Architecture &amp; Public Repositories</div>
+      <h2 class="section-title">Modular CoChem Architecture</h2>
+      <p class="section-desc">Start with <strong>CoChem-BASE</strong> and compose specialized open-source packages for conformational search, MLFF quenching, rotational spectroscopy, CBS benchmarking, kinetics, and cryptographic provenance.</p>
+    </div>
+
+    <div class="diagram-frame" data-screenshot-slot="SS-03">
+      <img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/cochem_architecture.svg" alt="CoChem Modular Quantum Chemistry Ecosystem Architecture Diagram">
+      <div class="diagram-caption">All 11 live public ProfJJK-CoChem repositories run 100% open-source engines under Apache-2.0 (including CoChem-SEED and CoChem-NODE), while optional ORCA/CFOUR adapters remain private BYO-licensed integrations (SS-03).</div>
+    </div>
+
+    <div class="filter-bar" data-repo-filter-bar role="group" aria-label="Filter CoChem repositories by category">
+      <button type="button" class="pill-btn active" data-repo-filter="All" aria-pressed="true">All</button><button type="button" class="pill-btn" data-repo-filter="Core Hub" aria-pressed="false">Core Hub</button><button type="button" class="pill-btn" data-repo-filter="PES &amp; Conformers" aria-pressed="false">PES &amp; Conformers</button><button type="button" class="pill-btn" data-repo-filter="Spectroscopy" aria-pressed="false">Spectroscopy</button><button type="button" class="pill-btn" data-repo-filter="Benchmarks &amp; Structure" aria-pressed="false">Benchmarks &amp; Structure</button><button type="button" class="pill-btn" data-repo-filter="Kinetics &amp; Reporting" aria-pressed="false">Kinetics &amp; Reporting</button><button type="button" class="pill-btn" data-repo-filter="HPC &amp; Execution" aria-pressed="false">HPC &amp; Execution</button>
+      <span data-repo-count style="margin-left:auto;font-size:0.84rem;font-weight:700;color:var(--text-muted);">Showing 11 of 11 repositories</span>
+    </div>
+
+    <div class="grid-3">
+      <article class="card card-interactive" data-repo-card data-repo-category="Core Hub"><div class="repo-meta-row"><span class="badge badge-public">Public · Apache-2.0</span><span class="repo-cli">cochem-cli</span></div><h3 class="card-title">CoChem-BASE</h3><div style="font-size:0.84rem;font-weight:700;color:var(--cu-maroon);">Primary Entry Point, Voilà Dashboard &amp; GitHub Actions Hub</div><p class="card-text">The single repository students and researchers start with. Provisions PySCF 2.14.0, xTB, CREST 3.0.2, AIMNet2, spfit/spcat, and the Port 8866 Voilà browser dashboard inside GitHub Codespaces and manual workflow_dispatch Actions.</p><ul class="tag-list"><li class="tag-item">Zero-install Codespaces + Actions</li><li class="tag-item">Method Matrix v4 (Guard G7)</li><li class="tag-item">cochem.student-handoff/2 bundles</li></ul><div style="margin-top:auto;padding-top:6px;"><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-BASE" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div></article><article class="card card-interactive" data-repo-card data-repo-category="PES &amp; Conformers"><div class="repo-meta-row"><span class="badge badge-public">Public · Apache-2.0</span><span class="repo-cli">topos / cochem-topos</span></div><h3 class="card-title">CoChem-TOPOS</h3><div style="font-size:0.84rem;font-weight:700;color:var(--cu-maroon);">Conformational Sampling, Wiggle &amp; Topology Deduplication</div><p class="card-text">Potential energy surface exploration toolkit implementing stochastic conformational perturbation (Wiggle), symmetry-aware structural clustering and deduplication (Crusher), and CREST 3.0.2 ensemble orchestration.</p><ul class="tag-list"><li class="tag-item">cochem_topos_wiggle.py</li><li class="tag-item">cochem_topos_crusher.py</li><li class="tag-item">Symmetry-aware RMSD &amp; rotor clustering</li></ul><div style="margin-top:auto;padding-top:6px;"><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-TOPOS" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div></article><article class="card card-interactive" data-repo-card data-repo-category="PES &amp; Conformers"><div class="repo-meta-row"><span class="badge badge-public">Public · Apache-2.0</span><span class="repo-cli">cochem-torq</span></div><h3 class="card-title">CoChem-TORQ</h3><div style="font-size:0.84rem;font-weight:700;color:var(--cu-maroon);">MLFF Fast Quench, Anharmonic VPT2 &amp; Rotational Constants</div><p class="card-text">Fast MLFF geometry optimization and saddle screening (MACE-OMOL, OrbMol-v2, MACE-OFF23/24, AIMNet2-2025) paired with anharmonic vibrational-rotational correction parsing (Delta B_vib, Watson A/S distortion).</p><ul class="tag-list"><li class="tag-item">cochem_torq_quench.py</li><li class="tag-item">Harmonic saddle filter (n_imag == 0)</li><li class="tag-item">VPT2 Delta B_vib parser</li></ul><div style="margin-top:auto;padding-top:6px;"><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-TORQ" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div></article><article class="card card-interactive" data-repo-card data-repo-category="Spectroscopy"><div class="repo-meta-row"><span class="badge badge-public">Public · Apache-2.0</span><span class="repo-cli">cochem-spyfy</span></div><h3 class="card-title">CoChem-SPYFY</h3><div style="font-size:0.84rem;font-weight:700;color:var(--cu-maroon);">Rotational &amp; Vibrational Spectroscopy Analysis</div><p class="card-text">High-resolution spectroscopy companion for CP-FTMW microwave spectrum prediction (8-18 GHz at 2 K), Pickett SPCAT/SPFIT workflows, Kraitchman substitution analysis, and ATR-FTIR spectral comparison.</p><ul class="tag-list"><li class="tag-item">SPCAT/SPFIT asymmetric-top helper</li><li class="tag-item">2 K CP-FTMW intensity modeling</li><li class="tag-item">Optional Codespace add-on</li></ul><div style="margin-top:auto;padding-top:6px;"><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-SPYFY" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div></article><article class="card card-interactive" data-repo-card data-repo-category="Benchmarks &amp; Structure"><div class="repo-meta-row"><span class="badge badge-public">Public · Apache-2.0</span><span class="repo-cli">cochem-bench</span></div><h3 class="card-title">CoChem-BENCH</h3><div style="font-size:0.84rem;font-weight:700;color:var(--cu-maroon);">Electronic Structure Benchmarking, Diagnostics &amp; CBS Extrapolation</div><p class="card-text">Audits quantum chemistry outputs with T1/D1 multi-reference diagnostics, executes two-point Helgaker CBS extrapolations, and computes parity tables across DFT, MLFF, and canonical coupled-cluster references.</p><ul class="tag-list"><li class="tag-item">Two-point Helgaker CBS</li><li class="tag-item">T1 / D1 diagnostic audits</li><li class="tag-item">Cross-model parity ledgers</li></ul><div style="margin-top:auto;padding-top:6px;"><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-BENCH" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div></article><article class="card card-interactive" data-repo-card data-repo-category="Benchmarks &amp; Structure"><div class="repo-meta-row"><span class="badge badge-public">Public · Apache-2.0</span><span class="repo-cli">cochem-geom</span></div><h3 class="card-title">CoChem-GEOM</h3><div style="font-size:0.84rem;font-weight:700;color:var(--cu-maroon);">Molecular Geometry, Internal Coordinates &amp; Inertial Tensors</div><p class="card-text">Principal-axis transformation, structural alignment, Kraitchman |r_s| and weighted r_0 geometry refinement, and non-covalent dimer coordinate builders for hydrogen-bonded and van der Waals complexes.</p><ul class="tag-list"><li class="tag-item">Principal-axis &amp; rotational tensor tools</li><li class="tag-item">Kraitchman |r_s| &amp; r_0 refinement</li><li class="tag-item">NCI complex geometry builders</li></ul><div style="margin-top:auto;padding-top:6px;"><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-GEOM" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div></article><article class="card card-interactive" data-repo-card data-repo-category="Kinetics &amp; Reporting"><div class="repo-meta-row"><span class="badge badge-public">Public · Apache-2.0</span><span class="repo-cli">cochem-kinetic</span></div><h3 class="card-title">CoChem-KINETIC</h3><div style="font-size:0.84rem;font-weight:700;color:var(--cu-maroon);">Reaction Pathways, CI-NEB, Sella TS &amp; Transition-State Kinetics</div><p class="card-text">End-to-end reaction profile tooling supporting AIMNet2 CI-NEB path generation, Sella transition-state refinement, IRC validation, Eyring barrier analysis, and Boltzmann ensemble populations.</p><ul class="tag-list"><li class="tag-item">CI-NEB + Sella TS + IRC verification</li><li class="tag-item">Saddle-excluded Boltzmann weighting</li><li class="tag-item">PCM solvent reaction barriers</li></ul><div style="margin-top:auto;padding-top:6px;"><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-KINETIC" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div></article><article class="card card-interactive" data-repo-card data-repo-category="Kinetics &amp; Reporting"><div class="repo-meta-row"><span class="badge badge-public">Public · Apache-2.0</span><span class="repo-cli">cochem-scribe</span></div><h3 class="card-title">CoChem-SCRIBE</h3><div style="font-size:0.84rem;font-weight:700;color:var(--cu-maroon);">Publication Tables, LaTeX/Markdown Reports &amp; Provenance Ledgers</div><p class="card-text">Generates publication-ready spectroscopic tables, SI geometry appendices, and cryptographic SHA-256 FactLedgers so every reported number maps directly back to a verified output artifact.</p><ul class="tag-list"><li class="tag-item">SHA-256 FactLedger provenance</li><li class="tag-item">Publication SI table builders</li><li class="tag-item">Zero-fabrication audit formatting</li></ul><div style="margin-top:auto;padding-top:6px;"><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-SCRIBE" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div></article><article class="card card-interactive" data-repo-card data-repo-category="Kinetics &amp; Reporting"><div class="repo-meta-row"><span class="badge badge-public">Public · Apache-2.0</span><span class="repo-cli">cochem-tools</span></div><h3 class="card-title">CoChem-Tools</h3><div style="font-size:0.84rem;font-weight:700;color:var(--cu-maroon);">Shared Utilities, File Converters &amp; Diagnostic Scripts</div><p class="card-text">Lightweight shared utilities for XYZ/trajectory slicing, Kramers-Kronig ATR-FTIR corrections, Fermi resonance deperturbation, and cross-module schema validation.</p><ul class="tag-list"><li class="tag-item">Format converters &amp; XYZ utilities</li><li class="tag-item">ATR-FTIR &amp; Fermi deperturbation helpers</li><li class="tag-item">Pure-Python validation scripts</li></ul><div style="margin-top:auto;padding-top:6px;"><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-Tools" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div></article><article class="card card-interactive" data-repo-card data-repo-category="HPC &amp; Execution"><div class="repo-meta-row"><span class="badge badge-public">Public · Apache-2.0</span><span class="repo-cli">cochem-node</span></div><h3 class="card-title">CoChem-NODE</h3><div style="font-size:0.84rem;font-weight:700;color:var(--cu-maroon);">Local-to-HPC SLURM Execution &amp; Remote Job Runner</div><p class="card-text">Standardized SLURM job packaging, queue monitoring, SSH tunnel management, and artifact retrieval bridge between local CoChem workstations and academic HPC clusters.</p><ul class="tag-list"><li class="tag-item">SLURM sbatch manifest generation</li><li class="tag-item">SSH tunnel &amp; remote queue recovery</li><li class="tag-item">Deterministic artifact staging (75/75 pytest)</li></ul><div style="margin-top:auto;padding-top:6px;"><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-NODE" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div></article><article class="card card-interactive" data-repo-card data-repo-category="Core Hub"><div class="repo-meta-row"><span class="badge badge-public">Public · Apache-2.0</span><span class="repo-cli">cochem-seed</span></div><h3 class="card-title">CoChem-SEED</h3><div style="font-size:0.84rem;font-weight:700;color:var(--cu-maroon);">Automated Computational Chemistry Student Workspace &amp; Configuration Bootstrap</div><p class="card-text">Automated computational chemistry student workspace &amp; configuration bootstrap provisioning standardized repository layouts, starter inputs, and reproducible environment checks for classroom and research onboarding.</p><ul class="tag-list"><li class="tag-item">Automated student workspace bootstrap</li><li class="tag-item">Standardized configuration &amp; starter decks</li><li class="tag-item">Zero-PII synthetic curriculum seed (15/15 pytest)</li></ul><div style="margin-top:auto;padding-top:6px;"><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-SEED" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div></article>
+    </div>
+
+    <div class="callout" style="margin-top:26px;">
+      <h3 class="callout-title">Licensed Quantum Engines (ORCA &amp; CFOUR) Remain Private BYO-Licensed Adapters</h3>
+      <p>All public ProfJJK-CoChem repositories run 100% open-source engines (PySCF 2.14.0, xTB, CREST 3.0.2, AIMNet2, MACE, OrbMol, SPCAT/SPFIT) with zero license keys or proprietary binaries redistributed. Optional ORCA 6.1.1 and CFOUR adapters remain private Bring-Your-Own-License (BYO) integrations for authorized academic users and Cumberland University department workstations—students never register for personal ORCA/CFOUR licenses or enter credentials.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="environments">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Interactive Setup &amp; Job Launch Guides</div>
+      <h2 class="section-title">5-Environment Switcher (Bookmarkable &amp; 1-Click Copy)</h2>
+      <p class="section-desc">Choose your environment below (bookmarkable via <code>#env=codespaces</code>, <code>#env=wsl</code>, <code>#env=linux</code>, <code>#env=hpc</code>, or <code>#env=macos</code>). Every command block includes a working 1-click Copy button.</p>
+    </div>
+
+    <div class="env-tablist" role="tablist" aria-label="Execution environments" data-env-tablist>
+      <button type="button" role="tab" class="env-tab" id="tab-codespaces" aria-controls="panel-codespaces" aria-selected="true" tabindex="0" data-env-id="codespaces">1. GitHub Codespaces &amp; Actions</button><button type="button" role="tab" class="env-tab" id="tab-wsl" aria-controls="panel-wsl" aria-selected="false" tabindex="-1" data-env-id="wsl">2. Local Windows (WSL2)</button><button type="button" role="tab" class="env-tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false" tabindex="-1" data-env-id="linux">3. Local Linux</button><button type="button" role="tab" class="env-tab" id="tab-hpc" aria-controls="panel-hpc" aria-selected="false" tabindex="-1" data-env-id="hpc">4. Local + HPC (SLURM)</button><button type="button" role="tab" class="env-tab" id="tab-macos" aria-controls="panel-macos" aria-selected="false" tabindex="-1" data-env-id="macos">5. Local macOS</button>
+    </div>
+
+    <div role="tabpanel" tabindex="0" class="env-panel" id="panel-codespaces" aria-labelledby="tab-codespaces" data-env-panel="codespaces"><div class="env-header"><div><span class="badge badge-gold">Recommended · Zero Local Install</span><h3 style="margin:8px 0 4px;font-size:1.3rem;">1. GitHub Codespaces &amp; Actions</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:600;">Target Audience: All CU CHEM 312L &amp; CHEM 490 students, educators, and zero-setup browser users</div></div><a class="btn btn-outline btn-sm" href="#env=codespaces">Permalink #env=codespaces</a></div><p style="margin:0 0 16px;font-size:0.96rem;">Run the entire open-source CoChem stack (PySCF 2.14.0, xTB, CREST 3.0.2, AIMNet2, TOPOS, TORQ, BENCH, GEOM, SCRIBE, SPCAT/SPFIT) directly in your web browser with zero local Python, WSL, or admin permissions required.</p><div class="funnel-box"><h3>Student GitHub Education Quota Funnel (Keep Every Job on Your Own Free Quota)</h3><div class="funnel-grid"><div class="funnel-step"><span class="funnel-num">01</span><h4>Create Your Personal GitHub Account</h4><p>Sign up at github.com/signup using your @students.cumberland.edu email address (or add it as a verified email to an existing personal GitHub account).</p><a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">Create GitHub Account &#8599;</a></div><div class="funnel-step"><span class="funnel-num">02</span><h4>Apply for GitHub Student Developer Pack</h4><p>Claim free GitHub Pro benefits including 180 Codespaces core-hours/month (vs. 120 free) and expanded storage for academic research.</p><a href="https://education.github.com/pack" target="_blank" rel="noopener noreferrer">Apply at GitHub Education &#8599;</a></div><div class="funnel-step"><span class="funnel-num">03</span><h4>Copy CoChem-BASE Into YOUR Personal Account</h4><p>CHEM 312L: Click Fork and keep visibility Public + name CoChem-BASE (grants unlimited free GitHub Actions runner-minutes; required by M1 Rubric C4). CHEM 490: Click Use this template -&gt; Create a new repository -&gt; Private -&gt; name CoChem-[target-molecule].</p><a href="https://github.com/ProfJJK-CoChem/CoChem-BASE" target="_blank" rel="noopener noreferrer">Open ProfJJK-CoChem/CoChem-BASE &#8599;</a></div><div class="funnel-step"><span class="funnel-num">04</span><h4>Launch Codespace, Port 8866 Voilà &amp; Actions</h4><p>Click Code -&gt; Codespaces -&gt; Create codespace on main (basicLinux32gb: ~12.85 min fresh cold boot; &lt; 5 s warm resume via devcontainer-setup-sentinel.json). Port 8866 opens the CoChem Voilà dashboard automatically; use the Actions tab to run manual workflow_dispatch jobs.</p><a href="https://github.com/codespaces" target="_blank" rel="noopener noreferrer">Manage Active Codespaces &#8599;</a></div><div class="funnel-step"><span class="funnel-num">05</span><h4>Don&#x27;t Burn Your Quota! Discipline Checklist</h4><p>Confirm 30-min auto-idle timeout in GitHub Codespaces settings, always Stop your Codespace when finished (stopping never cancels a running Actions workflow), git push results first, and delete stale unused Codespaces to stay under the 15 GB/month free storage cap.</p><a href="https://github.com/settings/codespaces" target="_blank" rel="noopener noreferrer">Check Codespaces Billing &amp; Idle &#8599;</a></div></div></div><div class="diagram-frame" data-screenshot-slot="SS-01"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/codespaces_funnel.svg" alt="Student GitHub Education Quota Funnel visual guide"><div class="diagram-caption">Visual summary (SS-01): Keep your fork/template in your own personal GitHub account so every Codespace and Actions job runs on your individual free quota.</div></div><div class="callout callout-gold"><h4 class="callout-title">Don't Burn Your Quota! Quick Checklist</h4><ul class="checklist"><li>Set Codespaces default idle timeout to 30 minutes at github.com/settings/codespaces.</li><li>Always click &#x27;...&#x27; -&gt; Stop codespace at github.com/codespaces after lab (2-core machine burns 2 core-hours per active hour).</li><li>Keep CHEM 312L forks Public so 6-shard GVPT2 (~310 runner-min) and BSSE runs use unlimited free public Actions minutes.</li><li>Commit and git push results/ and AI_Usage_Log.md before deleting old Codespaces to stay under the 15 GB/mo storage cap.</li></ul></div><div class="step-block"><h4>Step 1 — Verify Your Pre-Provisioned Codespace Terminal</h4><p class="step-note">No venv activation is needed: /home/vscode/CoChem_Artifacts/bin and ui-env/bin are already first on PATH.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-1" aria-label="Copy command">Copy</button></div><pre><code id="code-block-1">cochem-cli status --json
+python -c &quot;import cochem_base, pyscf, cochem_bench, cochem_scribe; print(&#x27;PySCF&#x27;, pyscf.__version__)&quot;
+which xtb crest spfit spcat topos cochem-torq cochem-bench cochem-geom cochem-scribe</code></pre></div></div><div class="step-block"><h4>Step 2 — Launch or Re-Open Port 8866 Voilà Dashboard</h4><p class="step-note">Port 8866 auto-launches once devcontainer-setup-sentinel.json completes. If you need to start or inspect it manually:</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-2" aria-label="Copy command">Copy</button></div><pre><code id="code-block-2">python3 scripts/hosted_dashboard.py start --ensure-setup
+# Then open VS Code Ports panel -&gt; click the globe icon next to Port 8866</code></pre></div></div><div class="step-block"><h4>Step 3 — Upload an XYZ Input, Push to Your Fork, Then Manually Trigger GitHub Actions</h4><p class="step-note">All CoChem GitHub Actions course workflows are strictly manual workflow_dispatch triggers (zero automatic push or schedule triggers). Upload via GitHub Web UI (examples/student_inputs/ -&gt; Add file -&gt; Upload files) or git push below, then open Actions -&gt; Student conformers -&gt; Run workflow.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-3" aria-label="Copy command">Copy</button></div><pre><code id="code-block-3">cp my_molecule.xyz examples/student_inputs/
+git add examples/student_inputs/my_molecule.xyz
+git commit -m &quot;Add starting geometry for M1 conformer search&quot;
+git push
+# Then in your browser: Actions tab -&gt; Student conformers -&gt; Run workflow (manual workflow_dispatch)</code></pre></div></div><div class="step-block"><h4>Step 4 — Verify Your Downloaded Student Handoff Bundle &amp; FactLedger</h4><p class="step-note">Run fail-closed SHA-256 verification before submitting to Canvas &amp; CU Student Portal Tab 5.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-4" aria-label="Copy command">Copy</button></div><pre><code id="code-block-4">python scripts/fact_ledger.py --verify results/FactLedger.json
+python student/handoff.py path/to/CoChem-bundle.zip \
+  --sidecar path/to/CoChem-bundle.zip.sha256 \
+  --stage ./received</code></pre></div></div><div class="callout"><h4 class="callout-title">Important Environment Boundary</h4><p>Course Rule: CHEM 312L &amp; CHEM 490 students do NOT install local Python/WSL, do NOT use Google Colab directly, and never enter ORCA/CFOUR licenses. Canonical CCSD(T) and &gt;= 8 heavy-atom ORCA jobs route through Dr. Klaassen&#x27;s Student &lt;-&gt; Professor Handoff.</p></div><div style="margin-top:20px;"><div class="video-slot" data-video-slot="VID-CS-01"><div class="video-slot-header"><span class="video-shot-id">VID-CS-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">5-Minute Walkthrough: GitHub Education Pack -&gt; CoChem-BASE Fork -&gt; Port 8866 Voilà</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">Screen recording covering personal @students.cumberland.edu GitHub signup, Public Fork vs. Private Template, Codespace startup, Port 8866 Voilà dashboard, and stopping your Codespace.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~5 min</div></div></div></div></div><div role="tabpanel" tabindex="0" class="env-panel" id="panel-wsl" aria-labelledby="tab-wsl" data-env-panel="wsl" hidden><div class="env-header"><div><span class="badge badge-maroon">Windows 10/11 · Researchers &amp; Maintainers</span><h3 style="margin:8px 0 4px;font-size:1.3rem;">2. Local Windows (WSL2)</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:600;">Target Audience: Department workstations, external researchers, and developers running Windows with Ubuntu WSL2</div></div><a class="btn btn-outline btn-sm" href="#env=wsl">Permalink #env=wsl</a></div><p style="margin:0 0 16px;font-size:0.96rem;">Install Ubuntu under Windows Subsystem for Linux (WSL2) to run native Linux quantum chemistry binaries (xTB, CREST 3.0.2, PySCF 2.14.0, AIMNet2, MACE) with optional NVIDIA RTX CUDA acceleration for MLFF quenching.</p><div class="step-block"><h4>Step 1 — Enable WSL2 &amp; Install Ubuntu 24.04 (Windows PowerShell as Administrator)</h4><p class="step-note">Reboot once if prompted after enabling WSL2, then launch the Ubuntu terminal.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-5" aria-label="Copy command">Copy</button></div><pre><code id="code-block-5">wsl --install -d Ubuntu-24.04
+wsl --set-default-version 2</code></pre></div></div><div class="step-block"><h4>Step 2 — Install System Build Tools &amp; Miniforge/uv Inside WSL2 Ubuntu</h4><p class="step-note">Keep your clone inside the native Linux filesystem (~/src) rather than /mnt/c for 5-10x faster disk I/O.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-6" aria-label="Copy command">Copy</button></div><pre><code id="code-block-6">sudo apt update &amp;&amp; sudo apt install -y git curl build-essential gfortran pkg-config
+curl -LsSf https://astral.sh/uv/install.sh | sh
+mkdir -p ~/src &amp;&amp; cd ~/src
+git clone https://github.com/ProfJJK-CoChem/CoChem-BASE.git
+cd CoChem-BASE</code></pre></div></div><div class="step-block"><h4>Step 3 — Provision Python 3.12 Environment &amp; Open Engines (xTB, CREST, PySCF, AIMNet2)</h4><p class="step-note">Place virtual environments and CoChem artifacts outside the Git checkout directory.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-7" aria-label="Copy command">Copy</button></div><pre><code id="code-block-7">python3.12 -m venv ~/cochem-env
+source ~/cochem-env/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e &#x27;.[dev,ui,catalog,symmetry,scribe]&#x27;
+cochem-cli setup --all --artifact-dir ~/CoChem_Artifacts
+cochem-cli status --json</code></pre></div></div><div class="step-block"><h4>Step 4 — Run First Open-Engine Verification Job &amp; Launch Voilà UI</h4><p class="step-note">Verify xTB + CREST 3.0.2 + PySCF end-to-end, or start the interactive Voilà browser app on localhost:8866.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-8" aria-label="Copy command">Copy</button></div><pre><code id="code-block-8">xtb examples/student_inputs/ethanol.xyz --opt tight --gfn 2
+crest examples/student_inputs/ethanol.xyz --gfn2 --legacy --xnam &quot;$(which xtb)&quot; --nocross -T 4
+./Launch_CoChem_Mac_Linux.sh</code></pre></div></div><div class="callout"><h4 class="callout-title">Important Environment Boundary</h4><p>Optional BYO Licensed Engines: Authorized academic users with their own ORCA 6.1.1 license may install Linux ORCA inside WSL2 and point CoChem&#x27;s local engine path to it. CoChem never bundles or redistributes proprietary ORCA binaries.</p></div><div style="margin-top:20px;"><div class="video-slot" data-video-slot="VID-WSL-01"><div class="video-slot-header"><span class="video-shot-id">VID-WSL-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">Local Windows WSL2 Ubuntu + CoChem-BASE Open-Engine Setup</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">End-to-end WSL2 Ubuntu 24.04 provisioning, uv/venv setup, cochem-cli status verification, and running a local xTB + CREST 3.0.2 test.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~6 min</div></div></div></div></div><div role="tabpanel" tabindex="0" class="env-panel" id="panel-linux" aria-labelledby="tab-linux" data-env-panel="linux" hidden><div class="env-header"><div><span class="badge badge-sky">Native Workstation · CPU &amp; RTX CUDA</span><h3 style="margin:8px 0 4px;font-size:1.3rem;">3. Local Linux</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:600;">Target Audience: Linux research workstations, GPU nodes for MACE/OrbMol MLFFs, and Docker users</div></div><a class="btn btn-outline btn-sm" href="#env=linux">Permalink #env=linux</a></div><p style="margin:0 0 16px;font-size:0.96rem;">First-class native execution on Ubuntu/Debian/Rocky Linux with multi-core OpenMP CPU scaling for PySCF/CREST and native CUDA GPU acceleration for MACE-OMOL, OrbMol-v2, and AIMNet2-2025 jiggle-quench sweeps.</p><div class="step-block"><h4>Step 1 — Clone CoChem-BASE &amp; Inspect Hardware (CPU Cores + CUDA GPU)</h4><p class="step-note">Verify NVIDIA driver/CUDA visibility if running GPU-accelerated MLFF quenching.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-9" aria-label="Copy command">Copy</button></div><pre><code id="code-block-9">git clone https://github.com/ProfJJK-CoChem/CoChem-BASE.git
+cd CoChem-BASE
+nproc &amp;&amp; free -h
+command -v nvidia-smi &gt;/dev/null &amp;&amp; nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || echo &quot;CPU-only host detected&quot;</code></pre></div></div><div class="step-block"><h4>Step 2 — Bootstrap Native Python 3.12 Environment &amp; Modules</h4><p class="step-note">Requires ~50 GB free disk for full workstation artifacts (or use a bounded artifact profile).</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-10" aria-label="Copy command">Copy</button></div><pre><code id="code-block-10">python3.12 -m venv ~/cochem-env
+source ~/cochem-env/bin/activate
+python -m pip install -e &#x27;.[dev,ui,catalog,symmetry,scribe]&#x27;
+python3 scripts/bootstrap_environment.py
+cochem-cli setup --all --artifact-dir ~/CoChem_Artifacts</code></pre></div></div><div class="step-block"><h4>Step 3 — Launch an MLFF Jiggle-Quench or Open DFT Job</h4><p class="step-note">Set OMP_NUM_THREADS explicitly to match your physical core allocation.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-11" aria-label="Copy command">Copy</button></div><pre><code id="code-block-11">export OMP_NUM_THREADS=8
+cochem-cli status --json
+topos doctor &amp;&amp; cochem-torq doctor
+python -m cochem_base.cli run --help</code></pre></div></div><div class="step-block"><h4>Step 4 — Optional Containerized Reproducible Run (Docker)</h4><p class="step-note">Use the repo devcontainer/Dockerfile when strict host isolation is preferred.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-12" aria-label="Copy command">Copy</button></div><pre><code id="code-block-12">docker build -f .devcontainer/Dockerfile -t cochem-base:local .
+docker run --rm -it -p 8866:8866 -v &quot;$PWD/results:/workspace/results&quot; cochem-base:local</code></pre></div></div><div class="callout"><h4 class="callout-title">Important Environment Boundary</h4><p>GPU MLFF Note: MACE-OMOL and OrbMol-v2 achieve &gt;20x speedups on NVIDIA RTX/A100 GPUs compared to CPU. Always run harmonic frequency screening (n_imag == 0) before accepting quenched conformers.</p></div><div style="margin-top:20px;"><div class="video-slot" data-video-slot="VID-LNX-01"><div class="video-slot-header"><span class="video-shot-id">VID-LNX-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">Native Linux Workstation &amp; RTX CUDA MLFF Setup</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">Linux workstation setup, GPU visibility check, MACE/OrbMol quenching workflow, and optional Docker container build.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~5 min</div></div></div></div></div><div role="tabpanel" tabindex="0" class="env-panel" id="panel-hpc" aria-labelledby="tab-hpc" data-env-panel="hpc" hidden><div class="env-header"><div><span class="badge badge-maroon">Cluster Scale · CoChem-NODE Public</span><h3 style="margin:8px 0 4px;font-size:1.3rem;">4. Local + HPC (SLURM)</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:600;">Target Audience: University HPC cluster users running multi-node conformational sweeps, GVPT2 shards, or BYO ORCA/CFOUR</div></div><a class="btn btn-outline btn-sm" href="#env=hpc">Permalink #env=hpc</a></div><p style="margin:0 0 16px;font-size:0.96rem;">Prepare inputs, sanity-check geometries, and verify FactLedgers locally, then hand off heavy conformational or quantum calculations to an academic SLURM cluster using open sbatch templates or the public CoChem-NODE bridge.</p><div class="step-block"><h4>Step 1 — Stage Verified Inputs Locally &amp; Sync to Cluster Scratch</h4><p class="step-note">Clone ProfJJK-CoChem/CoChem-NODE (Public · Apache-2.0) to automate SLURM packaging and remote queue recovery, or use standard rsync + sbatch below.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-13" aria-label="Copy command">Copy</button></div><pre><code id="code-block-13">mkdir -p hpc_stage/complex_run
+cp examples/student_inputs/hcooh_h2s.xyz hpc_stage/complex_run/
+rsync -avz hpc_stage/complex_run/ user@cluster.university.edu:/scratch/$USER/complex_run/</code></pre></div></div><div class="step-block"><h4>Step 2 — Generic Open-Engine SLURM Submission Script (run_cochem.sbatch)</h4><p class="step-note">Replace partition/account names with your institution&#x27;s SLURM configuration. Load your cluster&#x27;s BYO ORCA/CFOUR module only if licensed.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-14" aria-label="Copy command">Copy</button></div><pre><code id="code-block-14">#!/bin/bash
+#SBATCH --job-name=cochem_crest_pyscf
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=32G
+#SBATCH --time=06:00:00
+#SBATCH --output=cochem_%j.out
+
+module purge
+source ~/cochem-env/bin/activate
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+export OPENBLAS_NUM_THREADS=1
+
+cd $SLURM_SUBMIT_DIR
+crest hcooh_h2s.xyz --gfn2 --nci --legacy --xnam &quot;$(which xtb)&quot; --nocross -T $SLURM_CPUS_PER_TASK</code></pre></div></div><div class="step-block"><h4>Step 3 — Submit, Monitor Queue &amp; Retrieve Verified Outputs</h4><p class="step-note">Inspect cluster job health with squeue/sacct, then pull results back for CoChem-BENCH / FactLedger auditing.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-15" aria-label="Copy command">Copy</button></div><pre><code id="code-block-15">sbatch run_cochem.sbatch
+squeue -u $USER
+# Once COMPLETED, pull results back to your local machine:
+rsync -avz user@cluster.university.edu:/scratch/$USER/complex_run/ ./results/complex_run/</code></pre></div></div><div class="step-block"><h4>Step 4 — Local Provenance Verification After Retrieval</h4><p class="step-note">Hash retrieved outputs into a tamper-evident FactLedger before citing energies or rotational constants.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-16" aria-label="Copy command">Copy</button></div><pre><code id="code-block-16">python scripts/fact_ledger.py \
+  --artifacts results/complex_run/crest_conformers.xyz results/complex_run/cochem_*.out \
+  --output-json results/FactLedger.json \
+  --output-md results/FactLedger.md
+python scripts/fact_ledger.py --verify results/FactLedger.json</code></pre></div></div><div class="callout"><h4 class="callout-title">Important Environment Boundary</h4><p>BYO HPC Module Note: Academic clusters with site-wide ORCA or CFOUR modules can invoke them via `module load orca` inside your sbatch script, then parse returned logs locally with `cochem-bench parse-orca`.</p></div><div style="margin-top:20px;"><div class="video-slot" data-video-slot="VID-HPC-01"><div class="video-slot-header"><span class="video-shot-id">VID-HPC-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">Local Prep -&gt; SLURM Cluster sbatch Handoff &amp; FactLedger Verification</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">Staging verified XYZ inputs, submitting open-engine SLURM jobs, retrieving outputs via rsync, and running fail-closed SHA-256 verification.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~5 min</div></div></div></div></div><div role="tabpanel" tabindex="0" class="env-panel" id="panel-macos" aria-labelledby="tab-macos" data-env-panel="macos" hidden><div class="env-header"><div><span class="badge badge-sky">Apple Silicon (M1–M4) · Local Open Engines</span><h3 style="margin:8px 0 4px;font-size:1.3rem;">5. Local macOS</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:600;">Target Audience: Faculty, collaborators, and researchers on macOS laptops</div></div><a class="btn btn-outline btn-sm" href="#env=macos">Permalink #env=macos</a></div><p style="margin:0 0 16px;font-size:0.96rem;">Run lightweight open-source CoChem tools (xTB, PySCF, CoChem-BENCH, CoChem-GEOM, CoChem-SCRIBE, and CPU/MPS MACE inference) natively on Apple Silicon via Homebrew and Miniforge.</p><div class="step-block"><h4>Step 1 — Install Homebrew, Xcode CLI Tools &amp; Miniforge (Apple Silicon)</h4><p class="step-note">Use native arm64 Miniforge rather than x86_64 Rosetta emulators for optimal BLAS performance.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-17" aria-label="Copy command">Copy</button></div><pre><code id="code-block-17">xcode-select --install
+brew install git wget gfortran
+brew install --cask miniforge
+conda init zsh</code></pre></div></div><div class="step-block"><h4>Step 2 — Create Conda Environment &amp; Clone CoChem-BASE</h4><p class="step-note">Install xtb and crest from conda-forge, then install CoChem-BASE in editable mode.</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-18" aria-label="Copy command">Copy</button></div><pre><code id="code-block-18">conda create -n cochem-mac python=3.12 xtb crest -c conda-forge -y
+conda activate cochem-mac
+git clone https://github.com/ProfJJK-CoChem/CoChem-BASE.git
+cd CoChem-BASE
+python -m pip install -e &#x27;.[ui,catalog,symmetry,scribe]&#x27;</code></pre></div></div><div class="step-block"><h4>Step 3 — Run Open-Engine Quick Check &amp; Launch Local Dashboard</h4><p class="step-note">PySCF and xTB run cleanly on Apple Silicon CPU; MACE models can use CPU or PyTorch MPS (verify numerical parity against CPU).</p><div class="code-wrap"><div class="code-toolbar"><span>Shell / Script</span><button type="button" class="copy-btn" data-copy-target="code-block-19" aria-label="Copy command">Copy</button></div><pre><code id="code-block-19">xtb examples/student_inputs/ethanol.xyz --opt tight --gfn 2
+python -c &quot;import pyscf; print(&#x27;PySCF ready:&#x27;, pyscf.__version__)&quot;
+./Launch_CoChem_Mac_Linux.sh</code></pre></div></div><div class="callout"><h4 class="callout-title">Important Environment Boundary</h4><p>macOS Caveats: Large 6-shard GVPT2 anharmonic jobs, multi-thousand-frame MLFF quenches, and CREST NCI sweeps heat laptops quickly and lack NVIDIA CUDA. For heavy jobs or classroom CURE assignments, prefer Tab 1 (GitHub Codespaces &amp; Actions) or Tab 4 (HPC SLURM).</p></div><div style="margin-top:20px;"><div class="video-slot" data-video-slot="VID-MAC-01"><div class="video-slot-header"><span class="video-shot-id">VID-MAC-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">Apple Silicon macOS Miniforge + CoChem-BASE Quickstart</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">Native arm64 Miniforge setup on M-series Mac, running local xTB/PySCF checks, and knowing when to offload heavy jobs to Codespaces or HPC.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~4 min</div></div></div></div></div>
+  </div>
+</section>
+
+<section class="section" id="student-hub">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Cumberland University Student-Only Hub</div>
+      <h2 class="section-title">CU Chemistry Portal &amp; Interactive Course Launchpad</h2>
+      <p class="section-desc">Select your Cumberland University course to inspect your public checklist, GitHub Education onboarding links, visual dashboard guides, and privacy-enhanced video walkthrough slots.</p>
+    </div>
+
+    <div class="portal-banner">
+      <div>
+        <span class="badge badge-gold">No Google SSO Needed for @students.cumberland.edu</span>
+        <h3>Cumberland University Chemistry Student Portal (AES-256 Protected)</h3>
+        <p>Sign in with your per-student AES-256 Magic-QR card or 43-character Personal Access Key — no Google SSO required for @students.cumberland.edu accounts! Inside the portal you will find your course-specific private invite links, Tab 5 (CompChem Lab) zero-PII bundle uploads, and CoChem-ORACLE verified return downloads.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:230px;">
+        <a class="btn btn-gold" href="https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec" target="_blank" rel="noopener noreferrer">Open CU Student Portal &#8599;</a>
+        <a class="btn btn-outline-light btn-sm" href="https://cumberland.instructure.com" target="_blank" rel="noopener noreferrer">Cumberland Canvas Login &#8599;</a>
+      </div>
+    </div>
+
+    <div class="course-controls">
+      <div class="filter-bar" style="margin:0;" role="group" aria-label="Course selector pills">
+        <button type="button" class="pill-btn active" data-course-pill="chem312l" aria-pressed="true">CHEM 312L</button><button type="button" class="pill-btn" data-course-pill="chem490cdr" aria-pressed="false">CHEM 490CDR</button><button type="button" class="pill-btn" data-course-pill="chem420" aria-pressed="false">CHEM 420</button><button type="button" class="pill-btn" data-course-pill="chem311" aria-pressed="false">CHEM 311 / 311L</button><button type="button" class="pill-btn" data-course-pill="chem103" aria-pressed="false">CHEM 103 / 1010</button><button type="button" class="pill-btn" data-course-pill="chem240" aria-pressed="false">CHEM 240</button><button type="button" class="pill-btn" data-course-pill="chem416" aria-pressed="false">CHEM 416</button><button type="button" class="pill-btn" data-course-pill="chem425" aria-pressed="false">CHEM 425</button>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;">
+        <span>Course:</span>
+        <select class="course-select" data-course-select aria-label="Select Cumberland University course">
+          <option value="chem312l" selected>CHEM 312L &mdash; Organic Chemistry II Lab (CURE)</option><option value="chem490cdr">CHEM 490CDR &mdash; Directed Research in Computational Chemistry</option><option value="chem420">CHEM 420 &mdash; Inorganic Chemistry</option><option value="chem311">CHEM 311 / 311L &mdash; Organic Chemistry I &amp; Lab</option><option value="chem103">CHEM 103 / 1010 &mdash; Fundamentals of Chemistry</option><option value="chem240">CHEM 240 &mdash; Analytical Chemistry</option><option value="chem416">CHEM 416 &mdash; Instrumental Analysis</option><option value="chem425">CHEM 425 &mdash; Senior Seminar (Literature &amp; Colloquium)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="card" data-course-panel="chem312l" style="padding:24px;gap:18px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;"><div><span class="badge badge-maroon">Public Fork · Unlimited Free Actions · M1–M4</span><h3 style="margin:8px 0 4px;font-size:1.35rem;">CHEM 312L &mdash; Organic Chemistry II Lab (CURE)</h3></div><div class="lock-banner" role="note">&#128274; Authenticated Invite Link Inside CU Student Portal (AES-256 Protected)</div></div><p style="margin:0;font-size:0.96rem;color:var(--slate-700);">Course-based Undergraduate Research Experience (CURE) partnering Cumberland University with Tennessee Tech University CP-FTMW microwave spectroscopists. Students model non-covalent complexes, ATR-FTIR Kramers-Kronig shifts, 6-shard GVPT2 anharmonic IR, Week 10 NAS barriers, and 8-18 GHz rotational predictions.</p><div class="callout callout-gold" style="margin:0;"><h4 class="callout-title">Repository &amp; Workflow Rule</h4><p>Fork ProfJJK-CoChem/CoChem-BASE as a Public repository named CoChem-BASE in your own personal GitHub account.</p></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Public Onboarding Checklist</h4><ol class="checklist"><li>Create a personal GitHub account with @students.cumberland.edu and claim the GitHub Student Developer Pack.</li><li>Fork ProfJJK-CoChem/CoChem-BASE (keep Public, keep name CoChem-BASE) and enable GitHub Actions on your fork.</li><li>Run the Day-1 smoke test: Actions -&gt; Student conformers (ethanol.xyz, B3LYP-D3BJ/def2-SVP, frequencies: true).</li><li>Launch your Codespace, confirm Port 8866 Voilà loads, and select CHEM312 in Tab 1 · Setup.</li><li>Upload Milestone PDFs to Canvas and submit verified zero-PII cochem.student-handoff/2 .zip bundles via CU Student Portal -&gt; Tab 5. CompChem Lab.</li></ol></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Verified Onboarding Links</h4><div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn btn-outline btn-sm" href="https://github.com/signup" target="_blank" rel="noopener noreferrer">GitHub Account Signup &#8599;</a><a class="btn btn-outline btn-sm" href="https://education.github.com/pack" target="_blank" rel="noopener noreferrer">GitHub Student Developer Pack &#8599;</a><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-BASE" target="_blank" rel="noopener noreferrer">ProfJJK-CoChem/CoChem-BASE &#8599;</a><a class="btn btn-outline btn-sm" href="https://cumberland.instructure.com" target="_blank" rel="noopener noreferrer">CU Canvas Login &#8599;</a><a class="btn btn-primary btn-sm" href="https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec" target="_blank" rel="noopener noreferrer">Open CU Student Portal (Magic-QR / Key) &#8599;</a></div></div><div class="grid-2"><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-01"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/codespaces_funnel.svg" alt="GitHub Education Fork &amp; Actions Funnel"><figcaption class="figure-body"><strong style="font-size:0.95rem;">GitHub Education Fork &amp; Actions Funnel</strong><span class="card-text" style="font-size:0.84rem;">Public fork keeps 6-shard GVPT2 (~310 runner-min) on unlimited free GitHub Actions.</span></figcaption></figure><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-02"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/voila_dashboard_wireframe.svg" alt="Port 8866 Voilà 4-Tab Dashboard"><figcaption class="figure-body"><strong style="font-size:0.95rem;">Port 8866 Voilà 4-Tab Dashboard</strong><span class="card-text" style="font-size:0.84rem;">Upload .xyz geometries, run xTB/PySCF, and download cochem.student-handoff/2 bundles.</span></figcaption></figure></div><div class="video-slot" data-video-slot="VID-C312-01"><div class="video-slot-header"><span class="video-shot-id">VID-C312-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">CHEM 312L Day-1 Smoke Test &amp; Tab 5 CompChem Lab Bundle Submission</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">Launching student_conformers.yml on ethanol.xyz, downloading cochem.student-handoff/2 ZIP, verifying SHA-256, and uploading to CU Student Portal Tab 5.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~6 min</div></div></div></div><div class="card" data-course-panel="chem490cdr" hidden style="padding:24px;gap:18px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;"><div><span class="badge badge-maroon">Private Template · Weeks 1–16 · TTU CP-FTMW Partner</span><h3 style="margin:8px 0 4px;font-size:1.35rem;">CHEM 490CDR &mdash; Directed Research in Computational Chemistry</h3></div><div class="lock-banner" role="note">&#128274; Authenticated Invite Link Inside CU Student Portal (AES-256 Protected)</div></div><p style="margin:0;font-size:0.96rem;color:var(--slate-700);">Capstone directed research studying weakly bound gas-phase molecular complexes for CP-FTMW rotational spectroscopy. Covers conformer discovery (CREST 3.0.2 + TOPOS/TORQ), PySCF &amp; returned canonical CCSD(T)/CBS benchmarks, Kraitchman |r_s| structures, and SPCAT/SPFIT spectral assignment.</p><div class="callout callout-gold" style="margin:0;"><h4 class="callout-title">Repository &amp; Workflow Rule</h4><p>Click Use this template on ProfJJK-CoChem/CoChem-BASE -&gt; Private repository named CoChem-[target-molecule].</p></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Public Onboarding Checklist</h4><ol class="checklist"><li>Sign in to the CU Student Portal with your AES-256 Magic-QR / Access Key to retrieve your assigned target complex and team handle.</li><li>Create a Private repo from ProfJJK-CoChem/CoChem-BASE named CoChem-[target-molecule] under your personal GitHub account.</li><li>Run the optional student_project_setup.yml check and boot your basicLinux32gb Codespace (~12.85 min cold boot, &lt;5 s warm resume).</li><li>Complete Weeks 4-5 open-engine conformer discovery (xTB/CREST 3.0.2/TOPOS) and submit your &gt;=8 heavy-atom handoff bundle by Week 5/6.</li><li>Download your CoChem-ORACLE verified canonical ORCA/CCSD(T) return package in Portal Tab 5 and run cochem-bench CBS + spcat/spfit.</li></ol></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Verified Onboarding Links</h4><div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn btn-outline btn-sm" href="https://github.com/signup" target="_blank" rel="noopener noreferrer">GitHub Account Signup &#8599;</a><a class="btn btn-outline btn-sm" href="https://education.github.com/pack" target="_blank" rel="noopener noreferrer">GitHub Student Developer Pack &#8599;</a><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-BASE" target="_blank" rel="noopener noreferrer">ProfJJK-CoChem/CoChem-BASE &#8599;</a><a class="btn btn-outline btn-sm" href="https://cumberland.instructure.com" target="_blank" rel="noopener noreferrer">CU Canvas Login &#8599;</a><a class="btn btn-primary btn-sm" href="https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec" target="_blank" rel="noopener noreferrer">Open CU Student Portal (Magic-QR / Key) &#8599;</a></div></div><div class="grid-2"><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-02"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/voila_dashboard_wireframe.svg" alt="Port 8866 Voilà Research Dashboard"><figcaption class="figure-body"><strong style="font-size:0.95rem;">Port 8866 Voilà Research Dashboard</strong><span class="card-text" style="font-size:0.84rem;">Interactive 3D geometry preview + xTB/PySCF runs + ZIP bundle export.</span></figcaption></figure><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-04"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/portal_qr_wireframe.svg" alt="CU Portal Magic-QR &amp; Tab 5 Handoff"><figcaption class="figure-body"><strong style="font-size:0.95rem;">CU Portal Magic-QR &amp; Tab 5 Handoff</strong><span class="card-text" style="font-size:0.84rem;">Zero-PII bundle upload and CoChem-ORACLE verified canonical return retrieval.</span></figcaption></figure></div><div class="video-slot" data-video-slot="VID-C490-01"><div class="video-slot-header"><span class="video-shot-id">VID-C490-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">CHEM 490CDR Private Template, Voilà 3D Preview &amp; Professor Handoff</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">Creating a private CoChem-[target] repository, running CREST 3.0.2 in Codespaces, and parsing returned canonical ORCA/CCSD(T) outputs with cochem-bench.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~7 min</div></div></div></div><div class="card" data-course-panel="chem420" hidden style="padding:24px;gap:18px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;"><div><span class="badge badge-maroon">Symmetry, Point Groups &amp; MO Computation</span><h3 style="margin:8px 0 4px;font-size:1.35rem;">CHEM 420 &mdash; Inorganic Chemistry</h3></div><div class="lock-banner" role="note">&#128274; Authenticated Invite Link Inside CU Student Portal (AES-256 Protected)</div></div><p style="margin:0;font-size:0.96rem;color:var(--slate-700);">Applies group theory, character tables, transition-metal coordination geometry, and open-source PySCF frontier orbital visualization to connect inorganic symmetry principles directly with quantum-mechanical wavefunctions.</p><div class="callout callout-gold" style="margin:0;"><h4 class="callout-title">Repository &amp; Workflow Rule</h4><p>Launch CoChem-BASE in GitHub Codespaces for symmetry, SALC, and open-engine PySCF molecular orbital labs.</p></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Public Onboarding Checklist</h4><ol class="checklist"><li>Sign in to the CU Student Portal using your Magic-QR card or 43-character Personal Access Key.</li><li>Review your assigned point-group &amp; coordination-complex computational lab packet inside the portal.</li><li>Fork CoChem-BASE as Public and open your browser Codespace (remember to Stop your Codespace after lab).</li><li>Upload your coordination geometry .xyz and verify symmetry/frontier orbital outputs via Voilà Port 8866.</li><li>Submit your lab report PDF to Canvas along with your Commit SHA and FactLedger checksum.</li></ol></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Verified Onboarding Links</h4><div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn btn-outline btn-sm" href="https://github.com/signup" target="_blank" rel="noopener noreferrer">GitHub Account Signup &#8599;</a><a class="btn btn-outline btn-sm" href="https://education.github.com/pack" target="_blank" rel="noopener noreferrer">GitHub Student Developer Pack &#8599;</a><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-BASE" target="_blank" rel="noopener noreferrer">ProfJJK-CoChem/CoChem-BASE &#8599;</a><a class="btn btn-outline btn-sm" href="https://cumberland.instructure.com" target="_blank" rel="noopener noreferrer">CU Canvas Login &#8599;</a><a class="btn btn-primary btn-sm" href="https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec" target="_blank" rel="noopener noreferrer">Open CU Student Portal (Magic-QR / Key) &#8599;</a></div></div><div class="grid-2"><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-04"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/portal_qr_wireframe.svg" alt="CU Portal Magic-QR Sign-In"><figcaption class="figure-body"><strong style="font-size:0.95rem;">CU Portal Magic-QR Sign-In</strong><span class="card-text" style="font-size:0.84rem;">Retrieve course-specific assignments and encrypted invite links securely.</span></figcaption></figure><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-02"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/voila_dashboard_wireframe.svg" alt="Port 8866 Voilà Orbital &amp; Geometry UI"><figcaption class="figure-body"><strong style="font-size:0.95rem;">Port 8866 Voilà Orbital &amp; Geometry UI</strong><span class="card-text" style="font-size:0.84rem;">Inspect 3D coordination geometries and PySCF energies in the browser.</span></figcaption></figure></div><div class="video-slot" data-video-slot="VID-C420-01"><div class="video-slot-header"><span class="video-shot-id">VID-C420-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">CHEM 420 Inorganic Symmetry &amp; PySCF Frontier Orbitals in Codespaces</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">Using CoChem-BASE Voilà and CU Student Portal to inspect coordination-complex molecular orbitals.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~4 min</div></div></div></div><div class="card" data-course-panel="chem311" hidden style="padding:24px;gap:18px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;"><div><span class="badge badge-maroon">3D Conformers, Stereochemistry &amp; IR Foundations</span><h3 style="margin:8px 0 4px;font-size:1.35rem;">CHEM 311 / 311L &mdash; Organic Chemistry I &amp; Lab</h3></div><div class="lock-banner" role="note">&#128274; Authenticated Invite Link Inside CU Student Portal (AES-256 Protected)</div></div><p style="margin:0;font-size:0.96rem;color:var(--slate-700);">Introduces three-dimensional organic structure, Newman/chair conformational energies, stereochemical verification, and foundational infrared spectroscopy before students enter the CHEM 312L CURE sequence.</p><div class="callout callout-gold" style="margin:0;"><h4 class="callout-title">Repository &amp; Workflow Rule</h4><p>Browser-based 3D conformer visualization and introductory xTB/PySCF exercises via CoChem-BASE + CU Portal.</p></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Public Onboarding Checklist</h4><ol class="checklist"><li>Access your CHEM 311/311L course materials, grades, and assignment feedback via the CU Student Portal (Magic-QR or Access Key).</li><li>Create your free personal GitHub account with @students.cumberland.edu ahead of computational conformer modules.</li><li>Build assigned alkane/cycloalkane conformers in Avogadro 2 or browser XYZ templates.</li><li>Compare relative conformational energies and harmonic IR stretches inside the Voilà dashboard.</li><li>Upload completed lab reports to CU Canvas before the weekly deadline.</li></ol></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Verified Onboarding Links</h4><div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn btn-outline btn-sm" href="https://github.com/signup" target="_blank" rel="noopener noreferrer">GitHub Account Signup &#8599;</a><a class="btn btn-outline btn-sm" href="https://education.github.com/pack" target="_blank" rel="noopener noreferrer">GitHub Student Developer Pack &#8599;</a><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-BASE" target="_blank" rel="noopener noreferrer">ProfJJK-CoChem/CoChem-BASE &#8599;</a><a class="btn btn-outline btn-sm" href="https://cumberland.instructure.com" target="_blank" rel="noopener noreferrer">CU Canvas Login &#8599;</a><a class="btn btn-primary btn-sm" href="https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec" target="_blank" rel="noopener noreferrer">Open CU Student Portal (Magic-QR / Key) &#8599;</a></div></div><div class="grid-2"><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-04"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/portal_qr_wireframe.svg" alt="CU Portal Magic-QR &amp; Feedback Hub"><figcaption class="figure-body"><strong style="font-size:0.95rem;">CU Portal Magic-QR &amp; Feedback Hub</strong><span class="card-text" style="font-size:0.84rem;">Single authenticated entry point for graded PDFs and computational links.</span></figcaption></figure><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-01"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/codespaces_funnel.svg" alt="GitHub Education Onboarding"><figcaption class="figure-body"><strong style="font-size:0.95rem;">GitHub Education Onboarding</strong><span class="card-text" style="font-size:0.84rem;">Zero-install browser workflow preparing students for CHEM 312L CURE.</span></figcaption></figure></div><div class="video-slot" data-video-slot="VID-C311-01"><div class="video-slot-header"><span class="video-shot-id">VID-C311-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">CHEM 311/311L Conformational Energies &amp; Portal Feedback Guide</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">Signing in with your AES-256 Magic-QR card and inspecting 3D organic conformers and harmonic IR stretches.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~4 min</div></div></div></div><div class="card" data-course-panel="chem103" hidden style="padding:24px;gap:18px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;"><div><span class="badge badge-maroon">Portal Hub · Interactive VSEPR &amp; Stoichiometry</span><h3 style="margin:8px 0 4px;font-size:1.35rem;">CHEM 103 / 1010 &mdash; Fundamentals of Chemistry</h3></div><div class="lock-banner" role="note">&#128274; Authenticated Invite Link Inside CU Student Portal (AES-256 Protected)</div></div><p style="margin:0;font-size:0.96rem;color:var(--slate-700);">Builds core chemical literacy—atomic structure, VSEPR molecular geometry, stoichiometry, thermochemistry, and solution chemistry—supported by rapid private feedback through the CU Chemistry Portal.</p><div class="callout callout-gold" style="margin:0;"><h4 class="callout-title">Repository &amp; Workflow Rule</h4><p>No GitHub setup required unless assigned; use the CU Student Portal and Canvas for all course tools.</p></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Public Onboarding Checklist</h4><ol class="checklist"><li>Scan your personalized AES-256 Magic-QR card or paste your 43-character Personal Access Key into the CU Student Portal.</li><li>Check weekly problem-set feedback PDFs and exam review keys directly inside your authenticated portal tab.</li><li>Verify Canvas assignment due dates and lab safety pre-labs before each session.</li><li>Explore interactive 3D molecular geometry demonstrations shared during lecture.</li></ol></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Verified Onboarding Links</h4><div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn btn-outline btn-sm" href="https://cumberland.instructure.com" target="_blank" rel="noopener noreferrer">CU Canvas Login &#8599;</a><a class="btn btn-primary btn-sm" href="https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec" target="_blank" rel="noopener noreferrer">Open CU Student Portal (Magic-QR / Key) &#8599;</a><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-BASE" target="_blank" rel="noopener noreferrer">ProfJJK-CoChem/CoChem-BASE (Optional) &#8599;</a></div></div><div class="grid-2"><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-04"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/portal_qr_wireframe.svg" alt="CU Portal Magic-QR Sign-In"><figcaption class="figure-body"><strong style="font-size:0.95rem;">CU Portal Magic-QR Sign-In</strong><span class="card-text" style="font-size:0.84rem;">Instant zero-SSO sign-in for @students.cumberland.edu students.</span></figcaption></figure></div><div class="video-slot" data-video-slot="VID-C103-01"><div class="video-slot-header"><span class="video-shot-id">VID-C103-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">CHEM 103/1010 Magic-QR Student Portal Orientation</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">How to scan your AES-256 Magic-QR card or enter your 43-character Personal Access Key to view graded feedback.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~3 min</div></div></div></div><div class="card" data-course-panel="chem240" hidden style="padding:24px;gap:18px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;"><div><span class="badge badge-maroon">Quantitative Data, Calibration &amp; Error Propagation</span><h3 style="margin:8px 0 4px;font-size:1.35rem;">CHEM 240 &mdash; Analytical Chemistry</h3></div><div class="lock-banner" role="note">&#128274; Authenticated Invite Link Inside CU Student Portal (AES-256 Protected)</div></div><p style="margin:0;font-size:0.96rem;color:var(--slate-700);">Emphasizes quantitative chemical measurement, statistical error analysis, volumetric/gravimetric equilibria, calibration curves, and reproducible Python data pipelines with transparent provenance.</p><div class="callout callout-gold" style="margin:0;"><h4 class="callout-title">Repository &amp; Workflow Rule</h4><p>Use CU Student Portal for lab datasets &amp; graded returns; optional CoChem-BASE Codespace for reproducible Python calibration scripts.</p></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Public Onboarding Checklist</h4><ol class="checklist"><li>Sign in to the CU Student Portal (Magic-QR / 43-char Key) to download lab rubric checklists and graded feedback.</li><li>Record raw analytical replicates without rounding intermediate steps; propagate uncertainty explicitly.</li><li>Optionally open a CoChem-BASE Codespace to run reproducible Python linear regression and residual plots.</li><li>Submit final quantitative lab reports and raw CSV appendices to CU Canvas.</li></ol></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Verified Onboarding Links</h4><div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn btn-outline btn-sm" href="https://cumberland.instructure.com" target="_blank" rel="noopener noreferrer">CU Canvas Login &#8599;</a><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-BASE" target="_blank" rel="noopener noreferrer">ProfJJK-CoChem/CoChem-BASE &#8599;</a><a class="btn btn-primary btn-sm" href="https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec" target="_blank" rel="noopener noreferrer">Open CU Student Portal (Magic-QR / Key) &#8599;</a></div></div><div class="grid-2"><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-04"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/portal_qr_wireframe.svg" alt="CU Portal Magic-QR Sign-In"><figcaption class="figure-body"><strong style="font-size:0.95rem;">CU Portal Magic-QR Sign-In</strong><span class="card-text" style="font-size:0.84rem;">Access graded lab PDFs and private assignment links safely.</span></figcaption></figure></div><div class="video-slot" data-video-slot="VID-C240-01"><div class="video-slot-header"><span class="video-shot-id">VID-C240-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">CHEM 240 Reproducible Analytical Calibration &amp; Portal Guide</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">Downloading graded analytical lab sheets and running error-propagation scripts.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~4 min</div></div></div></div><div class="card" data-course-panel="chem416" hidden style="padding:24px;gap:18px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;"><div><span class="badge badge-maroon">ATR-FTIR, GC-MS, UV-Vis &amp; Spectral Signal Processing</span><h3 style="margin:8px 0 4px;font-size:1.35rem;">CHEM 416 &mdash; Instrumental Analysis</h3></div><div class="lock-banner" role="note">&#128274; Authenticated Invite Link Inside CU Student Portal (AES-256 Protected)</div></div><p style="margin:0;font-size:0.96rem;color:var(--slate-700);">Connects physical instrument principles (Nicolet iS50 diamond ATR-FTIR, UV-Vis, fluorescence, electrochemistry, chromatography, mass spectrometry) with reproducible digital signal processing and spectral verification.</p><div class="callout callout-gold" style="margin:0;"><h4 class="callout-title">Repository &amp; Workflow Rule</h4><p>Use CU Student Portal for instrument packs + CoChem-BASE scripts (e.g., kk_atr_correct.py) for reproducible spectroscopy analysis.</p></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Public Onboarding Checklist</h4><ol class="checklist"><li>Sign in to the CU Student Portal via Magic-QR or Personal Access Key for instrument SOPs and authenticated links.</li><li>Export raw instrument CSVs (e.g., 0.5 cm^-1 diamond ATR-FTIR) and keep unedited L1 raw copies.</li><li>Fork ProfJJK-CoChem/CoChem-BASE to run scripts/kk_atr_correct.py and Python spectral diagnostics inside Codespaces.</li><li>Hash processed spectra with scripts/fact_ledger.py before attaching plots to your Canvas lab dossier.</li></ol></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Verified Onboarding Links</h4><div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn btn-outline btn-sm" href="https://github.com/signup" target="_blank" rel="noopener noreferrer">GitHub Account Signup &#8599;</a><a class="btn btn-outline btn-sm" href="https://github.com/ProfJJK-CoChem/CoChem-BASE" target="_blank" rel="noopener noreferrer">ProfJJK-CoChem/CoChem-BASE &#8599;</a><a class="btn btn-outline btn-sm" href="https://cumberland.instructure.com" target="_blank" rel="noopener noreferrer">CU Canvas Login &#8599;</a><a class="btn btn-primary btn-sm" href="https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec" target="_blank" rel="noopener noreferrer">Open CU Student Portal (Magic-QR / Key) &#8599;</a></div></div><div class="grid-2"><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-04"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/portal_qr_wireframe.svg" alt="CU Portal Magic-QR &amp; Lab Packs"><figcaption class="figure-body"><strong style="font-size:0.95rem;">CU Portal Magic-QR &amp; Lab Packs</strong><span class="card-text" style="font-size:0.84rem;">Protected distribution of instrument SOPs and private Classroom links.</span></figcaption></figure><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-02"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/voila_dashboard_wireframe.svg" alt="Port 8866 Voilà &amp; Codespace CLI"><figcaption class="figure-body"><strong style="font-size:0.95rem;">Port 8866 Voilà &amp; Codespace CLI</strong><span class="card-text" style="font-size:0.84rem;">Run reproducible Python spectroscopy scripts with zero local setup.</span></figcaption></figure></div><div class="video-slot" data-video-slot="VID-C416-01"><div class="video-slot-header"><span class="video-shot-id">VID-C416-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">CHEM 416 Diamond ATR-FTIR Kramers-Kronig Correction Walkthrough</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">Processing 0.5 cm^-1 Nicolet iS50 ATR-FTIR CSV files with scripts/kk_atr_correct.py inside Codespaces.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~5 min</div></div></div></div><div class="card" data-course-panel="chem425" hidden style="padding:24px;gap:18px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;"><div><span class="badge badge-maroon">Capstone Presentation &amp; Research Communication</span><h3 style="margin:8px 0 4px;font-size:1.35rem;">CHEM 425 &mdash; Senior Seminar (Literature &amp; Colloquium)</h3></div><div class="lock-banner" role="note">&#128274; Authenticated Invite Link Inside CU Student Portal (AES-256 Protected)</div></div><p style="margin:0;font-size:0.96rem;color:var(--slate-700);">Capstone seminar integrating primary chemical literature synthesis, reproducibility checklists, oral presentation design, and Cumberland University Annual Research Colloquium preparation.</p><div class="callout callout-gold" style="margin:0;"><h4 class="callout-title">Repository &amp; Workflow Rule</h4><p>No local compute required; access seminar rubrics, literature templates, and colloquium milestones through the CU Student Portal and Canvas.</p></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Public Onboarding Checklist</h4><ol class="checklist"><li>Sign in to the CU Student Portal via your AES-256 Magic-QR card or Personal Access Key for individualized feedback.</li><li>Review seminar presentation rubrics, citation standards, and milestone deadlines in CU Canvas.</li><li>Submit your colloquium abstract and slides using the Cumberland University Colloquium portal before the campus deadline.</li></ol></div><div><h4 style="margin:0 0 10px;font-size:1.02rem;">Verified Onboarding Links</h4><div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn btn-outline btn-sm" href="https://cumberland.instructure.com" target="_blank" rel="noopener noreferrer">CU Canvas Login &#8599;</a><a class="btn btn-outline btn-sm" href="https://sites.google.com/view/klaassen-lab" target="_blank" rel="noopener noreferrer">The Barely Bound Lab &#8599;</a><a class="btn btn-primary btn-sm" href="https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec" target="_blank" rel="noopener noreferrer">Open CU Student Portal (Magic-QR / Key) &#8599;</a></div></div><div class="grid-2"><figure class="figure-card" style="margin:0;" data-screenshot-slot="SS-04"><img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/diagrams/portal_qr_wireframe.svg" alt="CU Portal Magic-QR Sign-In"><figcaption class="figure-body"><strong style="font-size:0.95rem;">CU Portal Magic-QR Sign-In</strong><span class="card-text" style="font-size:0.84rem;">Access seminar milestone feedback and rubric sheets securely.</span></figcaption></figure></div><div class="video-slot" data-video-slot="VID-C103-01"><div class="video-slot-header"><span class="video-shot-id">VID-C103-01</span><span class="badge badge-pending">Recording Scheduled</span></div><div class="video-placeholder-stage"><div class="video-play-circle" aria-hidden="true">&#9654;</div><div style="font-weight:800;font-size:0.96rem;color:#F8FAFC;margin-bottom:4px;">CHEM 103/1010 Magic-QR Student Portal Orientation</div><div style="font-size:0.82rem;color:#CBD5E1;max-width:560px;margin:0 auto 8px;">How to scan your AES-256 Magic-QR card or enter your 43-character Personal Access Key to view graded feedback.</div><div style="font-size:0.76rem;color:#E5C17B;font-family:var(--font-mono);">Privacy-Enhanced Slot Ready · youtube-nocookie.com/embed/&lt;VIDEO_ID&gt;?rel=0&amp;modestbranding=1 · ~3 min</div></div></div></div>
+
+    <figure class="figure-card" style="margin:24px 0 0;">
+      <img src="https://profjjk-cochem.github.io/klaassen-lab-cochem-pages/assets/figures/31_semester_16week_visual_roadmap.png" alt="16-week semester visual roadmap for Cumberland University CURE and Directed Research">
+      <figcaption class="figure-body">
+        <strong>16-Week Semester Milestone Roadmap (CHEM 312L CURE &amp; CHEM 490CDR)</strong>
+        <span class="card-text">Visual pacing guide from Week 1 GitHub Codespaces onboarding through Week 5/6 Professor Handoff and Week 12–16 CP-FTMW spectroscopy synthesis.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer"><div class="container footer-inner"><div><strong>Barely Bound Lab · Cumberland University</strong> &mdash; Open-Engine Computational Chemistry &amp; CP-FTMW Spectroscopy (with Tennessee Tech University collaborators).</div><div style="display:flex;gap:14px;flex-wrap:wrap;"><a href="https://github.com/ProfJJK-CoChem" target="_blank" rel="noopener noreferrer">ProfJJK-CoChem</a><a href="https://sites.google.com/view/klaassen-lab" target="_blank" rel="noopener noreferrer">sites.google.com/view/klaassen-lab</a></div></div></footer>
+<script>
+/* CoChem & Barely Bound Lab Interactive Controller (Zero External Dependencies) */
+(function () {
+  "use strict";
+
+  function qs(sel, root) {
+    return (root || document).querySelector(sel);
+  }
+  function qsa(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+
+  /* 1. Working 1-Click Copy for Every Code Block (Honest Success/Failure Reporting) */
+  function initCopyButtons() {
+    var buttons = qsa("[data-copy-target]");
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetId = btn.getAttribute("data-copy-target");
+        var codeEl = document.getElementById(targetId);
+        if (!codeEl) return;
+        var text = codeEl.textContent || "";
+
+        function announce(msg) {
+          var live = document.getElementById("a11y-live");
+          if (live) live.textContent = msg;
+        }
+
+        function showState(label, cls, liveMsg, delayMs) {
+          var orig = btn.getAttribute("data-orig-label") || "Copy";
+          btn.setAttribute("data-orig-label", orig);
+          btn.classList.remove("copied", "copy-failed");
+          btn.textContent = label;
+          btn.classList.add(cls);
+          btn.setAttribute("aria-label", liveMsg);
+          announce(liveMsg);
+          window.setTimeout(function () {
+            btn.textContent = orig;
+            btn.classList.remove("copied", "copy-failed");
+            btn.setAttribute("aria-label", orig);
+          }, delayMs);
+        }
+
+        function markCopied() {
+          showState("Copied!", "copied", "Command copied to clipboard.", 1800);
+        }
+
+        function markFailed() {
+          showState("Copy failed \u2014 select manually", "copy-failed", "Copy failed. Please select and copy the command manually.", 2600);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            fallbackCopy(text, markCopied, markFailed);
+          });
+        } else {
+          fallbackCopy(text, markCopied, markFailed);
+        }
+      });
+    });
+  }
+
+  function fallbackCopy(text, onOk, onFail) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy") === true;
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    if (ok) {
+      onOk();
+    } else {
+      onFail();
+    }
+  }
+
+  /* 2. Accessible 5-Environment ARIA Tabs with #env=<id> Hash Bookmarking */
+  function initEnvironmentTabs() {
+    var tablist = qs("[data-env-tablist]");
+    if (!tablist) return;
+    var tabs = qsa('[role="tab"]', tablist);
+    var panels = qsa('[role="tabpanel"][data-env-panel]');
+
+    function activateEnv(envId, updateHash) {
+      var matched = false;
+      tabs.forEach(function (tab) {
+        var id = tab.getAttribute("data-env-id");
+        var isMatch = id === envId;
+        if (isMatch) matched = true;
+        tab.setAttribute("aria-selected", isMatch ? "true" : "false");
+        tab.setAttribute("tabindex", isMatch ? "0" : "-1");
+      });
+      if (!matched && tabs.length) {
+        envId = tabs[0].getAttribute("data-env-id");
+        tabs[0].setAttribute("aria-selected", "true");
+        tabs[0].setAttribute("tabindex", "0");
+      }
+      panels.forEach(function (panel) {
+        var pid = panel.getAttribute("data-env-panel");
+        panel.hidden = pid !== envId;
+      });
+      if (updateHash && window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState(null, "", "#env=" + encodeURIComponent(envId));
+        } catch (e) {
+          /* sandboxed iframe may block history.replaceState */
+        }
+      }
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () {
+        activateEnv(tab.getAttribute("data-env-id"), true);
+      });
+      tab.addEventListener("keydown", function (ev) {
+        var nextIdx = idx;
+        if (ev.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+        else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (ev.key === "Home") nextIdx = 0;
+        else if (ev.key === "End") nextIdx = tabs.length - 1;
+        else return;
+        ev.preventDefault();
+        tabs[nextIdx].focus();
+        activateEnv(tabs[nextIdx].getAttribute("data-env-id"), true);
+      });
+    });
+
+    function readEnvFromHash(shouldScroll) {
+      var hash = window.location.hash || "";
+      var m = hash.match(/^#env=([a-z0-9_-]+)$/i);
+      if (m && m[1]) {
+        activateEnv(m[1].toLowerCase(), false);
+        var section = document.getElementById("environments") || tablist;
+        if (shouldScroll && section && section.scrollIntoView) {
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+      /* Non-env hashes (e.g. #student-hub, #ecosystem) preserve active tab untouched */
+    }
+
+    readEnvFromHash(true);
+    window.addEventListener("hashchange", function () {
+      readEnvFromHash(true);
+    });
+  }
+
+  /* 3. Filterable Repository Cards (Page 1) */
+  function initRepoFilters() {
+    var bar = qs("[data-repo-filter-bar]");
+    if (!bar) return;
+    var buttons = qsa("[data-repo-filter]", bar);
+    var cards = qsa("[data-repo-card]");
+    var countEl = qs("[data-repo-count]");
+
+    function applyFilter(cat) {
+      var visible = 0;
+      buttons.forEach(function (b) {
+        var active = b.getAttribute("data-repo-filter") === cat;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      cards.forEach(function (card) {
+        var cardCat = card.getAttribute("data-repo-category");
+        var show = cat === "All" || cardCat === cat;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (countEl) {
+        countEl.textContent = "Showing " + visible + " of " + cards.length + " repositories";
+      }
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyFilter(btn.getAttribute("data-repo-filter"));
+      });
+    });
+  }
+
+  /* 4. Interactive Course Preview Selector (Page 1) */
+  function initCourseSelector() {
+    var selectEl = qs("[data-course-select]");
+    var pills = qsa("[data-course-pill]");
+    var panels = qsa("[data-course-panel]");
+    if (!panels.length) return;
+
+    function showCourse(courseId) {
+      if (selectEl) selectEl.value = courseId;
+      pills.forEach(function (p) {
+        var active = p.getAttribute("data-course-pill") === courseId;
+        p.classList.toggle("active", active);
+        p.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      panels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute("data-course-panel") !== courseId;
+      });
+    }
+
+    if (selectEl) {
+      selectEl.addEventListener("change", function () {
+        showCourse(selectEl.value);
+      });
+    }
+    pills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        showCourse(pill.getAttribute("data-course-pill"));
+      });
+    });
+  }
+
+  /* 5. Interactive MLFF Benchmark Explorer (Page 2) */
+  function initBenchmarkExplorer() {
+    var buttons = qsa("[data-bench-toggle]");
+    var panels = qsa("[data-bench-panel]");
+    if (!buttons.length || !panels.length) return;
+
+    function activateSys(sysId) {
+      buttons.forEach(function (b) {
+        var active = b.getAttribute("data-bench-toggle") === sysId;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.getAttribute("data-bench-panel") !== sysId;
+      });
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activateSys(btn.getAttribute("data-bench-toggle"));
+      });
+    });
+  }
+
+  /* 6. Interactive Click-to-Zoom Figure Lightbox (With Keyboard Focus Trap) */
+  function initFigureLightbox() {
+    var lightbox = document.getElementById("figure-lightbox");
+    if (!lightbox) return;
+    var dialog = qs(".lightbox-dialog", lightbox) || lightbox;
+    var triggers = qsa("[data-zoom-trigger]");
+    var imgEl = qs("[data-lb-img]", lightbox);
+    var titleEl = qs("[data-lb-title]", lightbox);
+    var sysEl = qs("[data-lb-system]", lightbox);
+    var capEl = qs("[data-lb-caption]", lightbox);
+    var closeBtn = qs("[data-lb-close]", lightbox);
+    var prevBtn = qs("[data-lb-prev]", lightbox);
+    var nextBtn = qs("[data-lb-next]", lightbox);
+    var currentIndex = 0;
+    var lastFocused = null;
+
+    function getFocusable() {
+      return qsa('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', dialog)
+        .filter(function (el) { return !el.hidden; });
+    }
+
+    function renderAt(idx) {
+      if (!triggers.length) return;
+      currentIndex = (idx + triggers.length) % triggers.length;
+      var t = triggers[currentIndex];
+      var thumb = qs("img", t);
+      imgEl.src = t.getAttribute("data-zoom-src") || (thumb ? thumb.getAttribute("src") : "");
+      imgEl.alt = t.getAttribute("data-zoom-title") || "Curated scientific figure";
+      titleEl.textContent = t.getAttribute("data-zoom-title") || "";
+      sysEl.textContent = t.getAttribute("data-zoom-system") || "";
+      capEl.textContent = t.getAttribute("data-zoom-caption") || "";
+    }
+
+    function openAt(idx, opener) {
+      lastFocused = opener || document.activeElement;
+      renderAt(idx);
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeLb() {
+      lightbox.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocused && lastFocused.focus) lastFocused.focus();
+    }
+
+    triggers.forEach(function (tr, i) {
+      tr.addEventListener("click", function () {
+        openAt(i, tr);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeLb);
+    if (prevBtn) prevBtn.addEventListener("click", function () { renderAt(currentIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { renderAt(currentIndex + 1); });
+
+    lightbox.addEventListener("click", function (ev) {
+      if (ev.target === lightbox) closeLb();
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (lightbox.hidden) return;
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        closeLb();
+      } else if (ev.key === "ArrowLeft") {
+        renderAt(currentIndex - 1);
+      } else if (ev.key === "ArrowRight") {
+        renderAt(currentIndex + 1);
+      } else if (ev.key === "Tab") {
+        var focusables = getFocusable();
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (ev.shiftKey) {
+          if (document.activeElement === first || !dialog.contains(document.activeElement)) {
+            ev.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !dialog.contains(document.activeElement)) {
+            ev.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    });
+  }
+
+  /* 7. Interactive Agentic Case-Study Category Filter (Page 2) */
+  function initAgenticFilters() {
+    var bar = qs("[data-agentic-filter-bar]");
+    if (!bar) return;
+    var buttons = qsa("[data-agentic-filter]", bar);
+    var cards = qsa("[data-agentic-card]");
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cat = btn.getAttribute("data-agentic-filter");
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        cards.forEach(function (card) {
+          var c = card.getAttribute("data-agentic-category");
+          card.hidden = !(cat === "All" || c === cat);
+        });
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initCopyButtons();
+    initEnvironmentTabs();
+    initRepoFilters();
+    initCourseSelector();
+    initBenchmarkExplorer();
+    initFigureLightbox();
+    initAgenticFilters();
+  });
+})();
+
+</script>
+</body>
+</html>

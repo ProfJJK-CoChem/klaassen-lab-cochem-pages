@@ -1,0 +1,154 @@
+{
+  "note": "To activate any video slot, replace video_id: null with an 11-character YouTube video ID and re-run `py -3 build_site.py`. All embeds strictly use https://www.youtube-nocookie.com/embed/<ID>.",
+  "videos": {
+    "VID-CS-01": {
+      "shot_id": "VID-CS-01",
+      "title": "5-Minute Walkthrough: GitHub Education Pack -> CoChem-BASE Fork -> Port 8866 Voilà",
+      "duration": "~5 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "Screen recording covering personal @students.cumberland.edu GitHub signup, Public Fork vs. Private Template, Codespace startup, Port 8866 Voilà dashboard, and stopping your Codespace."
+    },
+    "VID-WSL-01": {
+      "shot_id": "VID-WSL-01",
+      "title": "Local Windows WSL2 Ubuntu + CoChem-BASE Open-Engine Setup",
+      "duration": "~6 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "End-to-end WSL2 Ubuntu 24.04 provisioning, uv/venv setup, cochem-cli status verification, and running a local xTB + CREST 3.0.2 test."
+    },
+    "VID-LNX-01": {
+      "shot_id": "VID-LNX-01",
+      "title": "Native Linux Workstation & RTX CUDA MLFF Setup",
+      "duration": "~5 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "Linux workstation setup, GPU visibility check, MACE/OrbMol quenching workflow, and optional Docker container build."
+    },
+    "VID-HPC-01": {
+      "shot_id": "VID-HPC-01",
+      "title": "Local Prep -> SLURM Cluster sbatch Handoff & FactLedger Verification",
+      "duration": "~5 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "Staging verified XYZ inputs, submitting open-engine SLURM jobs, retrieving outputs via rsync, and running fail-closed SHA-256 verification."
+    },
+    "VID-MAC-01": {
+      "shot_id": "VID-MAC-01",
+      "title": "Apple Silicon macOS Miniforge + CoChem-BASE Quickstart",
+      "duration": "~4 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "Native arm64 Miniforge setup on M-series Mac, running local xTB/PySCF checks, and knowing when to offload heavy jobs to Codespaces or HPC."
+    },
+    "VID-C312-01": {
+      "shot_id": "VID-C312-01",
+      "title": "CHEM 312L Day-1 Smoke Test & Tab 5 CompChem Lab Bundle Submission",
+      "duration": "~6 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "Launching student_conformers.yml on ethanol.xyz, downloading cochem.student-handoff/2 ZIP, verifying SHA-256, and uploading to CU Student Portal Tab 5."
+    },
+    "VID-C490-01": {
+      "shot_id": "VID-C490-01",
+      "title": "CHEM 490CDR Private Template, Voilà 3D Preview & Professor Handoff",
+      "duration": "~7 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "Creating a private CoChem-[target] repository, running CREST 3.0.2 in Codespaces, and parsing returned canonical ORCA/CCSD(T) outputs with cochem-bench."
+    },
+    "VID-C420-01": {
+      "shot_id": "VID-C420-01",
+      "title": "CHEM 420 Inorganic Symmetry & PySCF Frontier Orbitals in Codespaces",
+      "duration": "~4 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "Using CoChem-BASE Voilà and CU Student Portal to inspect coordination-complex molecular orbitals."
+    },
+    "VID-C311-01": {
+      "shot_id": "VID-C311-01",
+      "title": "CHEM 311/311L Conformational Energies & Portal Feedback Guide",
+      "duration": "~4 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "Signing in with your AES-256 Magic-QR card and inspecting 3D organic conformers and harmonic IR stretches."
+    },
+    "VID-C103-01": {
+      "shot_id": "VID-C103-01",
+      "title": "CHEM 103/1010 Magic-QR Student Portal Orientation",
+      "duration": "~3 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "How to scan your AES-256 Magic-QR card or enter your 43-character Personal Access Key to view graded feedback."
+    },
+    "VID-C240-01": {
+      "shot_id": "VID-C240-01",
+      "title": "CHEM 240 Reproducible Analytical Calibration & Portal Guide",
+      "duration": "~4 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "Downloading graded analytical lab sheets and running error-propagation scripts."
+    },
+    "VID-C416-01": {
+      "shot_id": "VID-C416-01",
+      "title": "CHEM 416 Diamond ATR-FTIR Kramers-Kronig Correction Walkthrough",
+      "duration": "~5 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "Processing 0.5 cm^-1 Nicolet iS50 ATR-FTIR CSV files with scripts/kk_atr_correct.py inside Codespaces."
+    },
+    "VID-MLFF-01": {
+      "shot_id": "VID-MLFF-01",
+      "title": "MLFF Jiggle-Quench Pipeline: Wiggle -> MACE/OrbMol -> Crusher -> SPCAT",
+      "duration": "~8 min",
+      "video_id": null,
+      "status": "Recording Scheduled",
+      "description": "Live walkthrough of conformational discovery on HCOOH···H2S and HCOOH···N2O, harmonic saddle rejection, and CP-FTMW rotational constant comparison."
+    }
+  },
+  "screenshots": {
+    "SS-01": {
+      "shot_id": "SS-01",
+      "file": "SS-01_codespaces_funnel.png",
+      "fallback_diagram": "diagrams/codespaces_funnel.svg",
+      "title": "GitHub Education Fork & Actions Quota Funnel"
+    },
+    "SS-02": {
+      "shot_id": "SS-02",
+      "file": "SS-02_voila_dashboard.png",
+      "fallback_diagram": "diagrams/voila_dashboard_wireframe.svg",
+      "title": "Port 8866 Voilà 4-Tab Browser Dashboard"
+    },
+    "SS-03": {
+      "shot_id": "SS-03",
+      "file": "SS-03_cochem_architecture.png",
+      "fallback_diagram": "diagrams/cochem_architecture.svg",
+      "title": "CoChem Modular Quantum Chemistry Ecosystem Architecture"
+    },
+    "SS-04": {
+      "shot_id": "SS-04",
+      "file": "SS-04_portal_qr.png",
+      "fallback_diagram": "diagrams/portal_qr_wireframe.svg",
+      "title": "CU Chemistry Student Portal AES-256 Magic-QR & Tab 5"
+    },
+    "SS-05": {
+      "shot_id": "SS-05",
+      "file": "SS-05_mlff_pipeline.png",
+      "fallback_diagram": "diagrams/mlff_jiggle_quench_pipeline.svg",
+      "title": "Six-Stage MLFF Jiggle-Quench Pipeline"
+    },
+    "SS-06": {
+      "shot_id": "SS-06",
+      "file": "SS-06_agentic_council.png",
+      "fallback_diagram": "diagrams/agentic_council_diagram.svg",
+      "title": "CoChem Reproducible Scientific Software & FactLedger Provenance"
+    }
+  },
+  "hero_assets": {
+    "crest": "01_cumberland_crest.png",
+    "hero_cochem": "22_bg_hero_multiwfn_orbital_banner.png",
+    "hero_mlff": "23_bg_projects_pes_orbital_banner.png",
+    "storyboard": "30_home_4act_discovery_storyboard.png",
+    "roadmap": "31_semester_16week_visual_roadmap.png"
+  }
+}

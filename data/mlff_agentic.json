@@ -1,0 +1,199 @@
+{
+  "mlff_pipeline": {
+    "title": "MLFF Jiggle-Quench Pipeline (Wiggle -> Fast Quench -> Crusher -> Saddle Filter -> QM)",
+    "subtitle": "High-throughput non-covalent conformer discovery combining stochastic perturbation, GPU-accelerated machine-learning force fields, strict topology deduplication, harmonic saddle filtering (n_imag == 0), and quantum refinement.",
+    "stages": [
+      { "step": "1", "name": "Initial Complex", "script": "XYZ monomer / dimer deck", "detail": "Starting non-covalent complex (e.g., HCOOH···H2S or HCOOH···N2O)" },
+      { "step": "2", "name": "Perturb / Wiggle", "script": "cochem_topos_wiggle.py", "detail": "Stochastic internal & rigid-body displacement sweeps (1.2k–12k poses)" },
+      { "step": "3", "name": "MLFF Fast Quench", "script": "cochem_torq_quench.py", "detail": "Batched relaxation via MACE-OMOL, OrbMol-v2, MACE-OFF23/24, or AIMNet2-2025" },
+      { "step": "4", "name": "Topology Crusher", "script": "cochem_topos_crusher.py", "detail": "Symmetry-aware RMSD & rotational-constant clustering and deduplication" },
+      { "step": "5", "name": "Harmonic Saddle Filter", "script": "n_imag == 0 verification", "detail": "Strict Hessian check rejects 1st/higher-order saddles before ranking" },
+      { "step": "6", "name": "Quantum Refinement", "script": "wB97X-V · revDSD-PBEP86-D4 · SPCAT", "detail": "DFT/double-hybrid refinement & 2 K CP-FTMW rotational spectrum prediction" }
+    ],
+    "related_repos": [
+      { "name": "CoChem-BASE", "url": "https://github.com/ProfJJK-CoChem/CoChem-BASE" },
+      { "name": "CoChem-TOPOS", "url": "https://github.com/ProfJJK-CoChem/CoChem-TOPOS" },
+      { "name": "CoChem-TORQ", "url": "https://github.com/ProfJJK-CoChem/CoChem-TORQ" },
+      { "name": "CoChem-SPYFY", "url": "https://github.com/ProfJJK-CoChem/CoChem-SPYFY" },
+      { "name": "CoChem-BENCH", "url": "https://github.com/ProfJJK-CoChem/CoChem-BENCH" },
+      { "name": "CoChem-Tools", "url": "https://github.com/ProfJJK-CoChem/CoChem-Tools" }
+    ]
+  },
+  "benchmarks": {
+    "default_system": "h2s",
+    "systems": {
+      "h2s": {
+        "id": "h2s",
+        "label": "HCOOH···H2S",
+        "headline": "Formic Acid – Hydrogen Sulfide Complex (8 Atoms)",
+        "summary": "Challenging weak S···H / O–H···S non-covalent potential energy surface testing dispersion balance, sulfur lone-pair directionality, and conformer retention across MLFFs and semiempirical methods.",
+        "pooled_saddles": "28",
+        "pooled_saddles_note": "Pooled 1st-order saddle points identified and filtered (n_imag == 0 gate)",
+        "best_mlff": "OrbMol-v2 (0.95% MARE, N=7, 1 collapsed)",
+        "fastest_search": "CREST 6s (2.4 min, 8/8 conformers)",
+        "accuracy_rows": [
+          { "method": "wB97X-V/def2-TZVPP", "category": "DFT Reference", "mare_pct": 0.77, "n_label": "N=8", "status": "All 8 retained", "highlight": "dft" },
+          { "method": "OrbMol-v2", "category": "MLFF (Foundation)", "mare_pct": 0.95, "n_label": "N=7", "status": "1 collapsed", "highlight": "mlff_top" },
+          { "method": "MACE-OMOL", "category": "MLFF (Foundation)", "mare_pct": 1.28, "n_label": "N=7", "status": "1 collapsed", "highlight": "mlff_top" },
+          { "method": "MACE-OFF23-L", "category": "MLFF (Organic)", "mare_pct": 3.56, "n_label": "N=7", "status": "1 collapsed / higher drift", "highlight": "mlff_mid" },
+          { "method": "MACE-OFF24-M", "category": "MLFF (Organic)", "mare_pct": 4.21, "n_label": "N=7", "status": "Organic-domain trained", "highlight": "mlff_mid" },
+          { "method": "GFN2-xTB", "category": "Semiempirical", "mare_pct": 8.74, "n_label": "N=8", "status": "All 8 retained, large geometric drift", "highlight": "semi" },
+          { "method": "AIMNet2-2025", "category": "MLFF (Neural)", "mare_pct": 11.26, "n_label": "N=6", "status": "2 collapsed", "highlight": "warn" }
+        ],
+        "timing_rows": [
+          { "engine": "CREST 6s", "minutes": 2.4, "coverage": "8/8 conformers", "note": "Fastest exhaustive GFN2-xTB sweep" },
+          { "engine": "GOAT trans", "minutes": 183.0, "coverage": "ORCA GOAT transition run", "note": "Global optimization baseline" },
+          { "engine": "GOAT 6s", "minutes": 254.0, "coverage": "ORCA GOAT 6-seed run", "note": "High wall-time global search" },
+          { "engine": "AIMNet2 12k", "minutes": 290.0, "coverage": "12,000-pose quench", "note": "Large sweep; 2/8 conformers collapsed" }
+        ]
+      },
+      "n2o": {
+        "id": "n2o",
+        "label": "HCOOH···N2O",
+        "headline": "Formic Acid – Nitrous Oxide Complex (8 Atoms)",
+        "summary": "Flat electrostatic/quadrupole-driven potential energy surface with numerous shallow minima and low-barrier interconversion pathways, making it a stringent stress test for MLFF accuracy and saddle rejection.",
+        "pooled_saddles": "119*",
+        "pooled_saddles_note": "119* pooled 1st-order saddles across multi-engine sweeps (including 34 from MACE-OFF24-M 12k; filtered by n_imag == 0)",
+        "best_mlff": "MACE-OMOL (1.05%, 11/11) & OrbMol-v2 (1.17%, 11/11 T99.99 PASS)",
+        "fastest_search": "CREST min-2s (0.9 min) · CREST 9s (4.0 min, 12/12)",
+        "accuracy_rows": [
+          { "method": "MACE-OMOL", "category": "MLFF (Foundation)", "mare_pct": 1.05, "n_label": "11/11 DFT-distinct", "status": "Top MLFF accuracy", "highlight": "mlff_top" },
+          { "method": "OrbMol-v2", "category": "MLFF (Foundation)", "mare_pct": 1.17, "n_label": "11/11 DFT-distinct", "status": "T99.99 PASS", "highlight": "mlff_top" },
+          { "method": "wB97X-V/def2-TZVPP", "category": "DFT Reference", "mare_pct": 1.25, "n_label": "N=11", "status": "Reference DFT baseline", "highlight": "dft" },
+          { "method": "MACE-OFF23-L", "category": "MLFF (Organic)", "mare_pct": 6.74, "n_label": "N=9", "status": "Incomplete retention", "highlight": "mlff_mid" },
+          { "method": "GFN2-xTB", "category": "Semiempirical", "mare_pct": 7.39, "n_label": "N=16", "status": "Over-splits / geometric drift", "highlight": "semi" },
+          { "method": "MACE-OFF24-M", "category": "MLFF (Organic)", "mare_pct": 8.35, "n_label": "N=9", "status": "Organic-domain trained", "highlight": "mlff_mid" },
+          { "method": "AIMNet2-2025", "category": "MLFF (Neural)", "mare_pct": 15.72, "n_label": "N=8", "status": "Large rotational drift", "highlight": "warn" }
+        ],
+        "timing_rows": [
+          { "engine": "CREST min-2s", "minutes": 0.9, "coverage": "2-seed rapid sweep", "note": "Sub-minute screening baseline" },
+          { "engine": "CREST 9s", "minutes": 4.0, "coverage": "12/12 conformers", "note": "Full GFN2 coverage in 4.0 min" },
+          { "engine": "MACE 1.2k", "minutes": 52.0, "coverage": "1,200-pose MLFF quench", "note": "52 min search-only (52.3 min full pipeline)" },
+          { "engine": "GOAT min-2s", "minutes": 77.0, "coverage": "ORCA GOAT 2-seed", "note": "Mid-cost global search" },
+          { "engine": "MACE 12k", "minutes": 228.0, "coverage": "12,000-pose MLFF quench", "note": "Exhaustive 12k sweep (faster than GOAT 9s)" },
+          { "engine": "GOAT 9s", "minutes": 412.0, "coverage": "12/12 conformers", "note": "Full ORCA GOAT 9-seed benchmark" }
+        ]
+      }
+    }
+  },
+  "curated_figures": [
+    {
+      "id": "fig-combined",
+      "file": "02_conf_mace_vs_goat_combined.png",
+      "title": "Combined Conformational Search: MACE Jiggle-Quench vs. ORCA GOAT & CREST",
+      "system": "HCOOH···H2S & HCOOH···N2O",
+      "caption": "Side-by-side verified benchmark comparing conformational coverage, wall-clock cost, and rotational-constant parity across CREST, MACE jiggle-quench, and ORCA GOAT. All numbers trace directly to CANDIDATE_CLAIM_LEDGER.csv."
+    },
+    {
+      "id": "fig-h2s-search",
+      "file": "08_conf_mace_vs_goat_h2s.png",
+      "title": "HCOOH···H2S Conformational Discovery & Timing Profile",
+      "system": "HCOOH···H2S",
+      "caption": "HCOOH···H2S search comparison: CREST 6s reaches 8/8 in 2.4 min (8.74% MARE before DFT), while OrbMol-v2 (0.95%) and MACE-OMOL (1.28%) deliver near-DFT rotational accuracy with 1 conformer collapsed (N=7); 28 pooled 1st-order saddles filtered."
+    },
+    {
+      "id": "fig-n2o-search",
+      "file": "09_conf_mace_vs_goat_n2o.png",
+      "title": "HCOOH···N2O Conformational Discovery & Timing Profile",
+      "system": "HCOOH···N2O",
+      "caption": "HCOOH···N2O search comparison: CREST 9s hits 12/12 in 4.0 min, MACE 1.2k runs in 52 min, MACE 12k in 228 min vs. GOAT 9s at 412 min (12/12). MACE-OMOL (1.05%) and OrbMol-v2 (1.17%, T99.99 PASS) recover 11/11 DFT-distinct minima; 119* pooled saddles filtered."
+    },
+    {
+      "id": "fig-h2s-parity",
+      "file": "12_conf_h2s_cross_model_parity.png",
+      "title": "HCOOH···H2S Cross-Model Rotational Constant Parity",
+      "system": "HCOOH···H2S",
+      "caption": "Cross-model rotational parity for HCOOH···H2S: wB97X-V/def2-TZVPP (0.77%, N=8), OrbMol-v2 (0.95%, N=7), MACE-OMOL (1.28%, N=7), MACE-OFF23-L (3.56%, N=7), MACE-OFF24-M (4.21%, N=7), GFN2-xTB (8.74%, N=8), and AIMNet2-2025 (11.26%, N=6, 2 collapsed)."
+    },
+    {
+      "id": "fig-n2o-parity",
+      "file": "13_conf_n2o_cross_model_parity.png",
+      "title": "HCOOH···N2O Cross-Model Rotational Constant Parity",
+      "system": "HCOOH···N2O",
+      "caption": "Cross-model rotational parity for HCOOH···N2O: MACE-OMOL (1.05%, 11/11), OrbMol-v2 (1.17%, 11/11 T99.99 PASS), wB97X-V/def2-TZVPP (1.25%, N=11), MACE-OFF23-L (6.74%, N=9), GFN2-xTB (7.39%, N=16), MACE-OFF24-M (8.35%, N=9), and AIMNet2-2025 (15.72%, N=8)."
+    }
+  ],
+  "guardrails": [
+    {
+      "title": "Honest Conformer Collapse Reporting",
+      "detail": "Even top foundation MLFFs can collapse shallow non-covalent minima (e.g., 1/8 collapsed on HCOOH···H2S for OrbMol-v2 and MACE-OMOL; 2/8 collapsed for AIMNet2-2025). We report exact N retained alongside every MARE percentage—never silently dropping misses."
+    },
+    {
+      "title": "Mandatory Harmonic Saddle Filtering (n_imag == 0)",
+      "detail": "Flat intermolecular PES landscapes produce dozens of 1st-order transition states (28 pooled on HCOOH···H2S; 119* pooled on HCOOH···N2O). Every candidate must pass an explicit Hessian check (n_imag == 0) before entering Boltzmann populations or SPCAT predictions."
+    },
+    {
+      "title": "MLFFs Are Pre-Screeners, Never Final Spectroscopy Substitutes",
+      "detail": "While MACE-OMOL and OrbMol-v2 rival wB97X-V/def2-TZVPP on rotational MARE (~1%), final CP-FTMW assignment still requires quantum refinement (revDSD-PBEP86-D4/2021, VPT2 Delta B_vib, and canonical CCSD(T)/CBS—never DLPNO-CCSD(T) approximations)."
+    },
+    {
+      "title": "No Dispersion Double-Counting (Guard G7)",
+      "detail": "CoChem enforces Method Matrix v4 Guard G7 programmatically, blocking invalid combinations such as VV10 nonlocal correlation functionals paired with D3/D4 empirical dispersion."
+    }
+  ],
+  "agentic_section": {
+    "categories": [
+      "All",
+      "Quantum Chemistry",
+      "MLFF & Spectroscopy"
+    ],
+    "rules": [
+      {
+        "code": "PRINCIPLE 01",
+        "title": "Direct Physical Execution",
+        "detail": "Every computational parser, conformer deduplicator, and spectral predictor is validated against real quantum chemistry outputs and physical benchmark structures."
+      },
+      {
+        "code": "PRINCIPLE 02",
+        "title": "Cryptographic Artifact Provenance",
+        "detail": "Every rotational constant, relative energy, and benchmark figure binds directly to an immutable SHA-256 FactLedger digest and verifiable calculation archive."
+      },
+      {
+        "code": "PRINCIPLE 03",
+        "title": "Mandatory Stationary-Point Validation",
+        "detail": "Candidate conformers must pass explicit harmonic frequency checks (n_imag == 0) and Method Matrix dispersion guards (Guard G7) before entering Boltzmann populations or spectral fits."
+      },
+      {
+        "code": "PRINCIPLE 04",
+        "title": "Transparent Reporting of Limits",
+        "detail": "Conformer collapses, unconverged structures, and unmeasured spectroscopic quantities are reported explicitly rather than extrapolated or hidden."
+      }
+    ],
+    "case_studies": [
+      {
+        "id": "cs-cochem",
+        "title": "CoChem Modular Quantum Chemistry Ecosystem",
+        "category": "Quantum Chemistry",
+        "badge": "Live Public Repos (11 Published)",
+        "badge_tone": "public",
+        "problem": "Undergraduate CURE labs and small-university research groups struggle with fragmented quantum chemistry scripts, fragile local Python/WSL installs, and manual file transfers that break reproducibility.",
+        "agentic_pattern": "Decomposed the computational chemistry workflow into bounded single-responsibility open-source repositories (BASE, SEED, NODE, TOPOS, TORQ, SPYFY, BENCH, GEOM, KINETIC, SCRIBE, Tools) governed by deterministic Method Matrix v4 guards.",
+        "verification_gate": "Verified GitHub Codespaces cold/warm startup telemetry (12.85 min cold / <5 s warm), manual GitHub Actions workflows (6-shard GVPT2, BSSE, NAS, SPCAT), and fail-closed SHA-256 FactLedger verification.",
+        "repo_links": [
+          { "label": "CoChem-BASE", "url": "https://github.com/ProfJJK-CoChem/CoChem-BASE" },
+          { "label": "CoChem-SEED", "url": "https://github.com/ProfJJK-CoChem/CoChem-SEED" },
+          { "label": "CoChem-NODE", "url": "https://github.com/ProfJJK-CoChem/CoChem-NODE" },
+          { "label": "CoChem-TOPOS", "url": "https://github.com/ProfJJK-CoChem/CoChem-TOPOS" },
+          { "label": "CoChem-TORQ", "url": "https://github.com/ProfJJK-CoChem/CoChem-TORQ" },
+          { "label": "CoChem-BENCH", "url": "https://github.com/ProfJJK-CoChem/CoChem-BENCH" }
+        ]
+      },
+      {
+        "id": "cs-mlff-bench",
+        "title": "MLFF Conformer Discovery & CP-FTMW Benchmark Pipeline",
+        "category": "MLFF & Spectroscopy",
+        "badge": "Verified Benchmark Suite",
+        "badge_tone": "public",
+        "problem": "Weakly bound non-covalent complexes exhibit flat potential energy surfaces where fast screening methods can collapse shallow minima or retain first-order saddle points that corrupt predicted microwave spectra.",
+        "agentic_pattern": "Coupled stochastic pose generation (CoChem-TOPOS), batched GPU MLFF quenching (CoChem-TORQ), RMSD/rotational clustering, mandatory Hessian saddle rejection (n_imag == 0), and quantum refinement into SPCAT rotational spectra (CoChem-SPYFY).",
+        "verification_gate": "Cross-model rotational constant MARE parity against revDSD-PBEP86-D4 and wB97X-V/def2-TZVPP references on HCOOH···H2S and HCOOH···N2O, with explicit reporting of collapsed conformers and filtered saddles.",
+        "repo_links": [
+          { "label": "CoChem-TOPOS", "url": "https://github.com/ProfJJK-CoChem/CoChem-TOPOS" },
+          { "label": "CoChem-TORQ", "url": "https://github.com/ProfJJK-CoChem/CoChem-TORQ" },
+          { "label": "CoChem-SPYFY", "url": "https://github.com/ProfJJK-CoChem/CoChem-SPYFY" },
+          { "label": "CoChem-SCRIBE", "url": "https://github.com/ProfJJK-CoChem/CoChem-SCRIBE" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 250" role="img" aria-labelledby="mlff-title mlff-desc">
+  <title id="mlff-title">MLFF Jiggle-Quench Conformational Discovery Pipeline</title>
+  <desc id="mlff-desc">Six-stage workflow from Initial Complex through Wiggle perturbation, MLFF Fast Quench, Topology Crusher deduplication, Harmonic Saddle Filter (n_imag == 0), to Quantum Refinement and CP-FTMW prediction.</desc>
+  <rect width="980" height="250" rx="14" fill="#0F172A"/>
+  <text x="26" y="34" fill="#E5C17B" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">MLFF JIGGLE-QUENCH PIPELINE · WIGGLE · QUENCH · CRUSHER · SADDLE GATE · QM</text>
+
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+    <!-- Stage 1 -->
+    <rect x="20" y="54" width="136" height="172" rx="10" fill="#1E293B" stroke="#64748B" stroke-width="1.3"/>
+    <text x="32" y="76" fill="#94A3B8" font-size="10.5" font-weight="800">STAGE 1</text>
+    <text x="32" y="96" fill="#FFFFFF" font-size="13" font-weight="800">Initial Complex</text>
+    <text x="32" y="118" fill="#CBD5E1" font-size="10.5">Non-covalent XYZ</text>
+    <text x="32" y="134" fill="#CBD5E1" font-size="10.5">HCOOH···H2S</text>
+    <text x="32" y="150" fill="#CBD5E1" font-size="10.5">HCOOH···N2O</text>
+    <rect x="30" y="186" width="116" height="26" rx="6" fill="#0F172A"/>
+    <text x="88" y="203" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="9.5">input_complex.xyz</text>
+
+    <path d="M160 140 L174 140 M169 135 L175 140 L169 145" stroke="#C5A059" stroke-width="2" fill="none"/>
+
+    <!-- Stage 2 -->
+    <rect x="178" y="54" width="144" height="172" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1.4"/>
+    <text x="190" y="76" fill="#38BDF8" font-size="10.5" font-weight="800">STAGE 2</text>
+    <text x="190" y="96" fill="#FFFFFF" font-size="13" font-weight="800">Perturb / Wiggle</text>
+    <text x="190" y="118" fill="#CBD5E1" font-size="10.5">Rigid-body &amp; torsion</text>
+    <text x="190" y="134" fill="#CBD5E1" font-size="10.5">stochastic sweeps</text>
+    <text x="190" y="150" fill="#38BDF8" font-size="10.5" font-weight="700">1.2k – 12k poses</text>
+    <rect x="188" y="186" width="124" height="26" rx="6" fill="#0F172A"/>
+    <text x="250" y="203" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace,monospace" font-size="9">cochem_topos_wiggle</text>
+
+    <path d="M326 140 L340 140 M335 135 L341 140 L335 145" stroke="#C5A059" stroke-width="2" fill="none"/>
+
+    <!-- Stage 3 -->
+    <rect x="344" y="54" width="148" height="172" rx="10" fill="#7A0019" stroke="#C5A059" stroke-width="1.6"/>
+    <text x="356" y="76" fill="#FDE68A" font-size="10.5" font-weight="800">STAGE 3</text>
+    <text x="356" y="96" fill="#FFFFFF" font-size="13" font-weight="800">MLFF Fast Quench</text>
+    <text x="356" y="118" fill="#FFE4E6" font-size="10.5">• MACE-OMOL</text>
+    <text x="356" y="134" fill="#FFE4E6" font-size="10.5">• OrbMol-v2</text>
+    <text x="356" y="150" fill="#FFE4E6" font-size="10.5">• MACE-OFF23/24</text>
+    <text x="356" y="166" fill="#FFE4E6" font-size="10.5">• AIMNet2-2025</text>
+    <rect x="354" y="186" width="128" height="26" rx="6" fill="#0F172A" fill-opacity="0.55"/>
+    <text x="418" y="203" text-anchor="middle" fill="#FDE68A" font-family="ui-monospace,monospace" font-size="9">cochem_torq_quench</text>
+
+    <path d="M496 140 L510 140 M505 135 L511 140 L505 145" stroke="#C5A059" stroke-width="2" fill="none"/>
+
+    <!-- Stage 4 -->
+    <rect x="514" y="54" width="144" height="172" rx="10" fill="#1E293B" stroke="#A78BFA" stroke-width="1.4"/>
+    <text x="526" y="76" fill="#C4B5FD" font-size="10.5" font-weight="800">STAGE 4</text>
+    <text x="526" y="96" fill="#FFFFFF" font-size="13" font-weight="800">Topology Crusher</text>
+    <text x="526" y="118" fill="#CBD5E1" font-size="10.5">Symmetry-aware</text>
+    <text x="526" y="134" fill="#CBD5E1" font-size="10.5">RMSD + rotational</text>
+    <text x="526" y="150" fill="#CBD5E1" font-size="10.5">deduplication</text>
+    <rect x="524" y="186" width="124" height="26" rx="6" fill="#0F172A"/>
+    <text x="586" y="203" text-anchor="middle" fill="#DDD6FE" font-family="ui-monospace,monospace" font-size="9">cochem_topos_crusher</text>
+
+    <path d="M662 140 L676 140 M671 135 L677 140 L671 145" stroke="#C5A059" stroke-width="2" fill="none"/>
+
+    <!-- Stage 5 -->
+    <rect x="680" y="54" width="132" height="172" rx="10" fill="#064E3B" fill-opacity="0.55" stroke="#34D399" stroke-width="1.5"/>
+    <text x="692" y="76" fill="#6EE7B7" font-size="10.5" font-weight="800">STAGE 5</text>
+    <text x="692" y="96" fill="#FFFFFF" font-size="13" font-weight="800">Saddle Filter</text>
+    <text x="692" y="118" fill="#ECFDF5" font-size="11" font-weight="700">n_imag == 0</text>
+    <text x="692" y="136" fill="#CBD5E1" font-size="10.5">Rejects 28 (H2S)</text>
+    <text x="692" y="152" fill="#CBD5E1" font-size="10.5">&amp; 119* (N2O)</text>
+    <text x="692" y="168" fill="#CBD5E1" font-size="10.5">1st-order saddles</text>
+    <rect x="690" y="186" width="112" height="26" rx="6" fill="#0F172A"/>
+    <text x="746" y="203" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace,monospace" font-size="9.5">Hessian Gate</text>
+
+    <path d="M816 140 L830 140 M825 135 L831 140 L825 145" stroke="#C5A059" stroke-width="2" fill="none"/>
+
+    <!-- Stage 6 -->
+    <rect x="834" y="54" width="128" height="172" rx="10" fill="#1E293B" stroke="#C5A059" stroke-width="1.5"/>
+    <text x="846" y="76" fill="#FDE68A" font-size="10.5" font-weight="800">STAGE 6</text>
+    <text x="846" y="96" fill="#FFFFFF" font-size="13" font-weight="800">QM &amp; SPCAT</text>
+    <text x="846" y="118" fill="#CBD5E1" font-size="10.5">wB97X-V / D4</text>
+    <text x="846" y="134" fill="#CBD5E1" font-size="10.5">revDSD-PBEP86</text>
+    <text x="846" y="150" fill="#CBD5E1" font-size="10.5">Canonical CCSD(T)</text>
+    <text x="846" y="166" fill="#FDE68A" font-size="10.5" font-weight="700">2 K CP-FTMW</text>
+    <rect x="844" y="186" width="108" height="26" rx="6" fill="#7A0019"/>
+    <text x="898" y="203" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace,monospace" font-size="9.5">FactLedger</text>
+  </g>
+</svg>

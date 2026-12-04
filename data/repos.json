@@ -1,0 +1,185 @@
+{
+  "org_name": "ProfJJK-CoChem",
+  "org_url": "https://github.com/ProfJJK-CoChem",
+  "lab_site_url": "https://sites.google.com/view/klaassen-lab",
+  "categories": [
+    "All",
+    "Core Hub",
+    "PES & Conformers",
+    "Spectroscopy",
+    "Benchmarks & Structure",
+    "Kinetics & Reporting",
+    "HPC & Execution"
+  ],
+  "repositories": [
+    {
+      "name": "CoChem-BASE",
+      "url": "https://github.com/ProfJJK-CoChem/CoChem-BASE",
+      "status": "public",
+      "status_label": "Public · Apache-2.0",
+      "category": "Core Hub",
+      "role": "Primary Entry Point, Voilà Dashboard & GitHub Actions Hub",
+      "description": "The single repository students and researchers start with. Provisions PySCF 2.14.0, xTB, CREST 3.0.2, AIMNet2, spfit/spcat, and the Port 8866 Voilà browser dashboard inside GitHub Codespaces and manual workflow_dispatch Actions.",
+      "cli": "cochem-cli",
+      "highlights": [
+        "Zero-install Codespaces + Actions",
+        "Method Matrix v4 (Guard G7)",
+        "cochem.student-handoff/2 bundles"
+      ]
+    },
+    {
+      "name": "CoChem-TOPOS",
+      "url": "https://github.com/ProfJJK-CoChem/CoChem-TOPOS",
+      "status": "public",
+      "status_label": "Public · Apache-2.0",
+      "category": "PES & Conformers",
+      "role": "Conformational Sampling, Wiggle & Topology Deduplication",
+      "description": "Potential energy surface exploration toolkit implementing stochastic conformational perturbation (Wiggle), symmetry-aware structural clustering and deduplication (Crusher), and CREST 3.0.2 ensemble orchestration.",
+      "cli": "topos / cochem-topos",
+      "highlights": [
+        "cochem_topos_wiggle.py",
+        "cochem_topos_crusher.py",
+        "Symmetry-aware RMSD & rotor clustering"
+      ]
+    },
+    {
+      "name": "CoChem-TORQ",
+      "url": "https://github.com/ProfJJK-CoChem/CoChem-TORQ",
+      "status": "public",
+      "status_label": "Public · Apache-2.0",
+      "category": "PES & Conformers",
+      "role": "MLFF Fast Quench, Anharmonic VPT2 & Rotational Constants",
+      "description": "Fast MLFF geometry optimization and saddle screening (MACE-OMOL, OrbMol-v2, MACE-OFF23/24, AIMNet2-2025) paired with anharmonic vibrational-rotational correction parsing (Delta B_vib, Watson A/S distortion).",
+      "cli": "cochem-torq",
+      "highlights": [
+        "cochem_torq_quench.py",
+        "Harmonic saddle filter (n_imag == 0)",
+        "VPT2 Delta B_vib parser"
+      ]
+    },
+    {
+      "name": "CoChem-SPYFY",
+      "url": "https://github.com/ProfJJK-CoChem/CoChem-SPYFY",
+      "status": "public",
+      "status_label": "Public · Apache-2.0",
+      "category": "Spectroscopy",
+      "role": "Rotational & Vibrational Spectroscopy Analysis",
+      "description": "High-resolution spectroscopy companion for CP-FTMW microwave spectrum prediction (8-18 GHz at 2 K), Pickett SPCAT/SPFIT workflows, Kraitchman substitution analysis, and ATR-FTIR spectral comparison.",
+      "cli": "cochem-spyfy",
+      "highlights": [
+        "SPCAT/SPFIT asymmetric-top helper",
+        "2 K CP-FTMW intensity modeling",
+        "Optional Codespace add-on"
+      ]
+    },
+    {
+      "name": "CoChem-BENCH",
+      "url": "https://github.com/ProfJJK-CoChem/CoChem-BENCH",
+      "status": "public",
+      "status_label": "Public · Apache-2.0",
+      "category": "Benchmarks & Structure",
+      "role": "Electronic Structure Benchmarking, Diagnostics & CBS Extrapolation",
+      "description": "Audits quantum chemistry outputs with T1/D1 multi-reference diagnostics, executes two-point Helgaker CBS extrapolations, and computes parity tables across DFT, MLFF, and canonical coupled-cluster references.",
+      "cli": "cochem-bench",
+      "highlights": [
+        "Two-point Helgaker CBS",
+        "T1 / D1 diagnostic audits",
+        "Cross-model parity ledgers"
+      ]
+    },
+    {
+      "name": "CoChem-GEOM",
+      "url": "https://github.com/ProfJJK-CoChem/CoChem-GEOM",
+      "status": "public",
+      "status_label": "Public · Apache-2.0",
+      "category": "Benchmarks & Structure",
+      "role": "Molecular Geometry, Internal Coordinates & Inertial Tensors",
+      "description": "Principal-axis transformation, structural alignment, Kraitchman |r_s| and weighted r_0 geometry refinement, and non-covalent dimer coordinate builders for hydrogen-bonded and van der Waals complexes.",
+      "cli": "cochem-geom",
+      "highlights": [
+        "Principal-axis & rotational tensor tools",
+        "Kraitchman |r_s| & r_0 refinement",
+        "NCI complex geometry builders"
+      ]
+    },
+    {
+      "name": "CoChem-KINETIC",
+      "url": "https://github.com/ProfJJK-CoChem/CoChem-KINETIC",
+      "status": "public",
+      "status_label": "Public · Apache-2.0",
+      "category": "Kinetics & Reporting",
+      "role": "Reaction Pathways, CI-NEB, Sella TS & Transition-State Kinetics",
+      "description": "End-to-end reaction profile tooling supporting AIMNet2 CI-NEB path generation, Sella transition-state refinement, IRC validation, Eyring barrier analysis, and Boltzmann ensemble populations.",
+      "cli": "cochem-kinetic",
+      "highlights": [
+        "CI-NEB + Sella TS + IRC verification",
+        "Saddle-excluded Boltzmann weighting",
+        "PCM solvent reaction barriers"
+      ]
+    },
+    {
+      "name": "CoChem-SCRIBE",
+      "url": "https://github.com/ProfJJK-CoChem/CoChem-SCRIBE",
+      "status": "public",
+      "status_label": "Public · Apache-2.0",
+      "category": "Kinetics & Reporting",
+      "role": "Publication Tables, LaTeX/Markdown Reports & Provenance Ledgers",
+      "description": "Generates publication-ready spectroscopic tables, SI geometry appendices, and cryptographic SHA-256 FactLedgers so every reported number maps directly back to a verified output artifact.",
+      "cli": "cochem-scribe",
+      "highlights": [
+        "SHA-256 FactLedger provenance",
+        "Publication SI table builders",
+        "Zero-fabrication audit formatting"
+      ]
+    },
+    {
+      "name": "CoChem-Tools",
+      "url": "https://github.com/ProfJJK-CoChem/CoChem-Tools",
+      "status": "public",
+      "status_label": "Public · Apache-2.0",
+      "category": "Kinetics & Reporting",
+      "role": "Shared Utilities, File Converters & Diagnostic Scripts",
+      "description": "Lightweight shared utilities for XYZ/trajectory slicing, Kramers-Kronig ATR-FTIR corrections, Fermi resonance deperturbation, and cross-module schema validation.",
+      "cli": "cochem-tools",
+      "highlights": [
+        "Format converters & XYZ utilities",
+        "ATR-FTIR & Fermi deperturbation helpers",
+        "Pure-Python validation scripts"
+      ]
+    },
+    {
+      "name": "CoChem-NODE",
+      "url": "https://github.com/ProfJJK-CoChem/CoChem-NODE",
+      "status": "public",
+      "status_label": "Public · Apache-2.0",
+      "category": "HPC & Execution",
+      "role": "Local-to-HPC SLURM Execution & Remote Job Runner",
+      "description": "Standardized SLURM job packaging, queue monitoring, SSH tunnel management, and artifact retrieval bridge between local CoChem workstations and academic HPC clusters.",
+      "cli": "cochem-node",
+      "highlights": [
+        "SLURM sbatch manifest generation",
+        "SSH tunnel & remote queue recovery",
+        "Deterministic artifact staging (75/75 pytest)"
+      ]
+    },
+    {
+      "name": "CoChem-SEED",
+      "url": "https://github.com/ProfJJK-CoChem/CoChem-SEED",
+      "status": "public",
+      "status_label": "Public · Apache-2.0",
+      "category": "Core Hub",
+      "role": "Automated Computational Chemistry Student Workspace & Configuration Bootstrap",
+      "description": "Automated computational chemistry student workspace & configuration bootstrap provisioning standardized repository layouts, starter inputs, and reproducible environment checks for classroom and research onboarding.",
+      "cli": "cochem-seed",
+      "highlights": [
+        "Automated student workspace bootstrap",
+        "Standardized configuration & starter decks",
+        "Zero-PII synthetic curriculum seed (15/15 pytest)"
+      ]
+    }
+  ],
+  "byo_licensed_callout": {
+    "title": "Licensed Quantum Engines (ORCA & CFOUR) Remain Private BYO-Licensed Adapters",
+    "summary": "All public ProfJJK-CoChem repositories run 100% open-source engines (PySCF 2.14.0, xTB, CREST 3.0.2, AIMNet2, MACE, OrbMol, SPCAT/SPFIT) with zero license keys or proprietary binaries redistributed. Optional ORCA 6.1.1 and CFOUR adapters remain private Bring-Your-Own-License (BYO) integrations for authorized academic users and Cumberland University department workstations—students never register for personal ORCA/CFOUR licenses or enter credentials."
+  }
+}

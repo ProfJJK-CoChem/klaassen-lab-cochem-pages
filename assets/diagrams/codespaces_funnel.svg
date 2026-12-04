@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" role="img" aria-labelledby="funnel-title funnel-desc">
+  <title id="funnel-title">Student GitHub Education Quota Funnel</title>
+  <desc id="funnel-desc">Five-step flow from Cumberland student email signup to GitHub Student Developer Pack, Personal Fork or Private Template, Codespace Port 8866 Voilà launch, and 30-minute idle Stop discipline.</desc>
+  <rect width="920" height="260" rx="14" fill="#0F172A"/>
+  <text x="28" y="34" fill="#E5C17B" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">ZERO-INSTALL STUDENT QUOTA FUNNEL · INDIVIDUAL FREE QUOTA</text>
+
+  <!-- Step Cards -->
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+    <!-- 1 -->
+    <rect x="24" y="52" width="160" height="184" rx="10" fill="#1E293B" stroke="#C5A059" stroke-width="1.2"/>
+    <circle cx="50" cy="78" r="14" fill="#7A0019"/>
+    <text x="50" y="83" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">1</text>
+    <text x="36" y="114" fill="#F8FAFC" font-size="13" font-weight="800">GitHub Signup</text>
+    <text x="36" y="135" fill="#CBD5E1" font-size="11">Use your personal</text>
+    <text x="36" y="151" fill="#FDE68A" font-size="10.5" font-weight="700">@students.cumberland.edu</text>
+    <text x="36" y="168" fill="#CBD5E1" font-size="11">email address.</text>
+    <text x="36" y="218" fill="#94A3B8" font-size="10">github.com/signup</text>
+
+    <!-- arrow -->
+    <path d="M188 144 L204 144 M198 138 L205 144 L198 150" stroke="#C5A059" stroke-width="2" fill="none"/>
+
+    <!-- 2 -->
+    <rect x="206" y="52" width="160" height="184" rx="10" fill="#1E293B" stroke="#C5A059" stroke-width="1.2"/>
+    <circle cx="232" cy="78" r="14" fill="#7A0019"/>
+    <text x="232" y="83" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">2</text>
+    <text x="218" y="114" fill="#F8FAFC" font-size="13" font-weight="800">Education Pack</text>
+    <text x="218" y="135" fill="#CBD5E1" font-size="11">Unlock GitHub Pro:</text>
+    <text x="218" y="153" fill="#34D399" font-size="11.5" font-weight="700">180 core-hrs/mo</text>
+    <text x="218" y="170" fill="#CBD5E1" font-size="11">Codespaces quota</text>
+    <text x="218" y="186" fill="#CBD5E1" font-size="11">+ expanded storage.</text>
+    <text x="218" y="218" fill="#94A3B8" font-size="10">education.github.com/pack</text>
+
+    <!-- arrow -->
+    <path d="M370 144 L386 144 M380 138 L387 144 L380 150" stroke="#C5A059" stroke-width="2" fill="none"/>
+
+    <!-- 3 -->
+    <rect x="388" y="52" width="160" height="184" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1.4"/>
+    <circle cx="414" cy="78" r="14" fill="#7A0019"/>
+    <text x="414" y="83" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">3</text>
+    <text x="400" y="114" fill="#F8FAFC" font-size="13" font-weight="800">Copy to Personal</text>
+    <text x="400" y="135" fill="#38BDF8" font-size="11" font-weight="700">312L: Public Fork</text>
+    <text x="400" y="150" fill="#CBD5E1" font-size="10.5">Unlimited Actions min</text>
+    <text x="400" y="173" fill="#FDE68A" font-size="11" font-weight="700">490: Private Template</text>
+    <text x="400" y="188" fill="#CBD5E1" font-size="10.5">CoChem-[target]</text>
+    <text x="400" y="218" fill="#94A3B8" font-size="10">Own account = own quota</text>
+
+    <!-- arrow -->
+    <path d="M552 144 L568 144 M562 138 L569 144 L562 150" stroke="#C5A059" stroke-width="2" fill="none"/>
+
+    <!-- 4 -->
+    <rect x="570" y="52" width="160" height="184" rx="10" fill="#1E293B" stroke="#34D399" stroke-width="1.4"/>
+    <circle cx="596" cy="78" r="14" fill="#7A0019"/>
+    <text x="596" y="83" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">4</text>
+    <text x="582" y="114" fill="#F8FAFC" font-size="13" font-weight="800">Launch &amp; Compute</text>
+    <text x="582" y="135" fill="#CBD5E1" font-size="11">Codespace cold ~13m</text>
+    <text x="582" y="151" fill="#34D399" font-size="11" font-weight="700">Warm resume &lt; 5 sec</text>
+    <text x="582" y="171" fill="#CBD5E1" font-size="11">Port 8866 Voilà UI</text>
+    <text x="582" y="187" fill="#CBD5E1" font-size="11">+ Actions workflows</text>
+    <text x="582" y="218" fill="#94A3B8" font-size="10">Sentinel auto-ready</text>
+
+    <!-- arrow -->
+    <path d="M734 144 L750 144 M744 138 L751 144 L744 150" stroke="#C5A059" stroke-width="2" fill="none"/>
+
+    <!-- 5 -->
+    <rect x="752" y="52" width="144" height="184" rx="10" fill="#4C0519" stroke="#FB7185" stroke-width="1.4"/>
+    <circle cx="778" cy="78" r="14" fill="#C5A059"/>
+    <text x="778" y="83" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">5</text>
+    <text x="764" y="114" fill="#FFFFFF" font-size="13" font-weight="800">Protect Quota!</text>
+    <text x="764" y="136" fill="#FFE4E6" font-size="11">• 30-min idle timeout</text>
+    <text x="764" y="154" fill="#FFE4E6" font-size="11">• Stop when done</text>
+    <text x="764" y="172" fill="#FFE4E6" font-size="11">• git push results</text>
+    <text x="764" y="190" fill="#FFE4E6" font-size="11">• Prune old spaces</text>
+    <text x="764" y="218" fill="#FDE68A" font-size="10">github.com/codespaces</text>
+  </g>
+</svg>

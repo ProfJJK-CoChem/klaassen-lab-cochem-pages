@@ -1,0 +1,213 @@
+{
+  "portal": {
+    "title": "Cumberland University Chemistry Student Portal (AES-256 Protected)",
+    "url": "https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec",
+    "canvas_url": "https://cumberland.instructure.com",
+    "auth_summary": "Sign in with your per-student AES-256 Magic-QR card or 43-character Personal Access Key — no Google SSO required for @students.cumberland.edu accounts! Inside the portal you will find your course-specific private invite links, Tab 5 (CompChem Lab) zero-PII bundle uploads, and CoChem-ORACLE verified return downloads.",
+    "security_badge": "Authenticated Invite Link Inside CU Student Portal (AES-256 Protected)"
+  },
+  "default_course": "chem312l",
+  "courses": [
+    {
+      "id": "chem312l",
+      "code": "CHEM 312L",
+      "title": "Organic Chemistry II Lab (CURE)",
+      "track_badge": "Public Fork · Unlimited Free Actions · M1–M4",
+      "repo_rule": "Fork ProfJJK-CoChem/CoChem-BASE as a Public repository named CoChem-BASE in your own personal GitHub account.",
+      "summary": "Course-based Undergraduate Research Experience (CURE) partnering Cumberland University with Tennessee Tech University CP-FTMW microwave spectroscopists. Students model non-covalent complexes, ATR-FTIR Kramers-Kronig shifts, 6-shard GVPT2 anharmonic IR, Week 10 NAS barriers, and 8-18 GHz rotational predictions.",
+      "checklist": [
+        "Create a personal GitHub account with @students.cumberland.edu and claim the GitHub Student Developer Pack.",
+        "Fork ProfJJK-CoChem/CoChem-BASE (keep Public, keep name CoChem-BASE) and enable GitHub Actions on your fork.",
+        "Run the Day-1 smoke test: Actions -> Student conformers (ethanol.xyz, B3LYP-D3BJ/def2-SVP, frequencies: true).",
+        "Launch your Codespace, confirm Port 8866 Voilà loads, and select CHEM312 in Tab 1 · Setup.",
+        "Upload Milestone PDFs to Canvas and submit verified zero-PII cochem.student-handoff/2 .zip bundles via CU Student Portal -> Tab 5. CompChem Lab."
+      ],
+      "links": [
+        { "label": "GitHub Account Signup", "url": "https://github.com/signup" },
+        { "label": "GitHub Student Developer Pack", "url": "https://education.github.com/pack" },
+        { "label": "ProfJJK-CoChem/CoChem-BASE", "url": "https://github.com/ProfJJK-CoChem/CoChem-BASE" },
+        { "label": "CU Canvas Login", "url": "https://cumberland.instructure.com" },
+        { "label": "Open CU Student Portal (Magic-QR / Key)", "url": "https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec", "primary": true }
+      ],
+      "screenshots": [
+        { "title": "GitHub Education Fork & Actions Funnel", "screenshot_slot_id": "SS-01", "caption": "Public fork keeps 6-shard GVPT2 (~310 runner-min) on unlimited free GitHub Actions." },
+        { "title": "Port 8866 Voilà 4-Tab Dashboard", "screenshot_slot_id": "SS-02", "caption": "Upload .xyz geometries, run xTB/PySCF, and download cochem.student-handoff/2 bundles." }
+      ],
+      "video_slot_id": "VID-C312-01"
+    },
+    {
+      "id": "chem490cdr",
+      "code": "CHEM 490CDR",
+      "title": "Directed Research in Computational Chemistry",
+      "track_badge": "Private Template · Weeks 1–16 · TTU CP-FTMW Partner",
+      "repo_rule": "Click Use this template on ProfJJK-CoChem/CoChem-BASE -> Private repository named CoChem-[target-molecule].",
+      "summary": "Capstone directed research studying weakly bound gas-phase molecular complexes for CP-FTMW rotational spectroscopy. Covers conformer discovery (CREST 3.0.2 + TOPOS/TORQ), PySCF & returned canonical CCSD(T)/CBS benchmarks, Kraitchman |r_s| structures, and SPCAT/SPFIT spectral assignment.",
+      "checklist": [
+        "Sign in to the CU Student Portal with your AES-256 Magic-QR / Access Key to retrieve your assigned target complex and team handle.",
+        "Create a Private repo from ProfJJK-CoChem/CoChem-BASE named CoChem-[target-molecule] under your personal GitHub account.",
+        "Run the optional student_project_setup.yml check and boot your basicLinux32gb Codespace (~12.85 min cold boot, <5 s warm resume).",
+        "Complete Weeks 4-5 open-engine conformer discovery (xTB/CREST 3.0.2/TOPOS) and submit your >=8 heavy-atom handoff bundle by Week 5/6.",
+        "Download your CoChem-ORACLE verified canonical ORCA/CCSD(T) return package in Portal Tab 5 and run cochem-bench CBS + spcat/spfit."
+      ],
+      "links": [
+        { "label": "GitHub Account Signup", "url": "https://github.com/signup" },
+        { "label": "GitHub Student Developer Pack", "url": "https://education.github.com/pack" },
+        { "label": "ProfJJK-CoChem/CoChem-BASE", "url": "https://github.com/ProfJJK-CoChem/CoChem-BASE" },
+        { "label": "CU Canvas Login", "url": "https://cumberland.instructure.com" },
+        { "label": "Open CU Student Portal (Magic-QR / Key)", "url": "https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec", "primary": true }
+      ],
+      "screenshots": [
+        { "title": "Port 8866 Voilà Research Dashboard", "screenshot_slot_id": "SS-02", "caption": "Interactive 3D geometry preview + xTB/PySCF runs + ZIP bundle export." },
+        { "title": "CU Portal Magic-QR & Tab 5 Handoff", "screenshot_slot_id": "SS-04", "caption": "Zero-PII bundle upload and CoChem-ORACLE verified canonical return retrieval." }
+      ],
+      "video_slot_id": "VID-C490-01"
+    },
+    {
+      "id": "chem420",
+      "code": "CHEM 420",
+      "title": "Inorganic Chemistry",
+      "track_badge": "Symmetry, Point Groups & MO Computation",
+      "repo_rule": "Launch CoChem-BASE in GitHub Codespaces for symmetry, SALC, and open-engine PySCF molecular orbital labs.",
+      "summary": "Applies group theory, character tables, transition-metal coordination geometry, and open-source PySCF frontier orbital visualization to connect inorganic symmetry principles directly with quantum-mechanical wavefunctions.",
+      "checklist": [
+        "Sign in to the CU Student Portal using your Magic-QR card or 43-character Personal Access Key.",
+        "Review your assigned point-group & coordination-complex computational lab packet inside the portal.",
+        "Fork CoChem-BASE as Public and open your browser Codespace (remember to Stop your Codespace after lab).",
+        "Upload your coordination geometry .xyz and verify symmetry/frontier orbital outputs via Voilà Port 8866.",
+        "Submit your lab report PDF to Canvas along with your Commit SHA and FactLedger checksum."
+      ],
+      "links": [
+        { "label": "GitHub Account Signup", "url": "https://github.com/signup" },
+        { "label": "GitHub Student Developer Pack", "url": "https://education.github.com/pack" },
+        { "label": "ProfJJK-CoChem/CoChem-BASE", "url": "https://github.com/ProfJJK-CoChem/CoChem-BASE" },
+        { "label": "CU Canvas Login", "url": "https://cumberland.instructure.com" },
+        { "label": "Open CU Student Portal (Magic-QR / Key)", "url": "https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec", "primary": true }
+      ],
+      "screenshots": [
+        { "title": "CU Portal Magic-QR Sign-In", "screenshot_slot_id": "SS-04", "caption": "Retrieve course-specific assignments and encrypted invite links securely." },
+        { "title": "Port 8866 Voilà Orbital & Geometry UI", "screenshot_slot_id": "SS-02", "caption": "Inspect 3D coordination geometries and PySCF energies in the browser." }
+      ],
+      "video_slot_id": "VID-C420-01"
+    },
+    {
+      "id": "chem311",
+      "code": "CHEM 311 / 311L",
+      "title": "Organic Chemistry I & Lab",
+      "track_badge": "3D Conformers, Stereochemistry & IR Foundations",
+      "repo_rule": "Browser-based 3D conformer visualization and introductory xTB/PySCF exercises via CoChem-BASE + CU Portal.",
+      "summary": "Introduces three-dimensional organic structure, Newman/chair conformational energies, stereochemical verification, and foundational infrared spectroscopy before students enter the CHEM 312L CURE sequence.",
+      "checklist": [
+        "Access your CHEM 311/311L course materials, grades, and assignment feedback via the CU Student Portal (Magic-QR or Access Key).",
+        "Create your free personal GitHub account with @students.cumberland.edu ahead of computational conformer modules.",
+        "Build assigned alkane/cycloalkane conformers in Avogadro 2 or browser XYZ templates.",
+        "Compare relative conformational energies and harmonic IR stretches inside the Voilà dashboard.",
+        "Upload completed lab reports to CU Canvas before the weekly deadline."
+      ],
+      "links": [
+        { "label": "GitHub Account Signup", "url": "https://github.com/signup" },
+        { "label": "GitHub Student Developer Pack", "url": "https://education.github.com/pack" },
+        { "label": "ProfJJK-CoChem/CoChem-BASE", "url": "https://github.com/ProfJJK-CoChem/CoChem-BASE" },
+        { "label": "CU Canvas Login", "url": "https://cumberland.instructure.com" },
+        { "label": "Open CU Student Portal (Magic-QR / Key)", "url": "https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec", "primary": true }
+      ],
+      "screenshots": [
+        { "title": "CU Portal Magic-QR & Feedback Hub", "screenshot_slot_id": "SS-04", "caption": "Single authenticated entry point for graded PDFs and computational links." },
+        { "title": "GitHub Education Onboarding", "screenshot_slot_id": "SS-01", "caption": "Zero-install browser workflow preparing students for CHEM 312L CURE." }
+      ],
+      "video_slot_id": "VID-C311-01"
+    },
+    {
+      "id": "chem103",
+      "code": "CHEM 103 / 1010",
+      "title": "Fundamentals of Chemistry",
+      "track_badge": "Portal Hub · Interactive VSEPR & Stoichiometry",
+      "repo_rule": "No GitHub setup required unless assigned; use the CU Student Portal and Canvas for all course tools.",
+      "summary": "Builds core chemical literacy—atomic structure, VSEPR molecular geometry, stoichiometry, thermochemistry, and solution chemistry—supported by rapid private feedback through the CU Chemistry Portal.",
+      "checklist": [
+        "Scan your personalized AES-256 Magic-QR card or paste your 43-character Personal Access Key into the CU Student Portal.",
+        "Check weekly problem-set feedback PDFs and exam review keys directly inside your authenticated portal tab.",
+        "Verify Canvas assignment due dates and lab safety pre-labs before each session.",
+        "Explore interactive 3D molecular geometry demonstrations shared during lecture."
+      ],
+      "links": [
+        { "label": "CU Canvas Login", "url": "https://cumberland.instructure.com" },
+        { "label": "Open CU Student Portal (Magic-QR / Key)", "url": "https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec", "primary": true },
+        { "label": "ProfJJK-CoChem/CoChem-BASE (Optional)", "url": "https://github.com/ProfJJK-CoChem/CoChem-BASE" }
+      ],
+      "screenshots": [
+        { "title": "CU Portal Magic-QR Sign-In", "screenshot_slot_id": "SS-04", "caption": "Instant zero-SSO sign-in for @students.cumberland.edu students." }
+      ],
+      "video_slot_id": "VID-C103-01"
+    },
+    {
+      "id": "chem240",
+      "code": "CHEM 240",
+      "title": "Analytical Chemistry",
+      "track_badge": "Quantitative Data, Calibration & Error Propagation",
+      "repo_rule": "Use CU Student Portal for lab datasets & graded returns; optional CoChem-BASE Codespace for reproducible Python calibration scripts.",
+      "summary": "Emphasizes quantitative chemical measurement, statistical error analysis, volumetric/gravimetric equilibria, calibration curves, and reproducible Python data pipelines with transparent provenance.",
+      "checklist": [
+        "Sign in to the CU Student Portal (Magic-QR / 43-char Key) to download lab rubric checklists and graded feedback.",
+        "Record raw analytical replicates without rounding intermediate steps; propagate uncertainty explicitly.",
+        "Optionally open a CoChem-BASE Codespace to run reproducible Python linear regression and residual plots.",
+        "Submit final quantitative lab reports and raw CSV appendices to CU Canvas."
+      ],
+      "links": [
+        { "label": "CU Canvas Login", "url": "https://cumberland.instructure.com" },
+        { "label": "ProfJJK-CoChem/CoChem-BASE", "url": "https://github.com/ProfJJK-CoChem/CoChem-BASE" },
+        { "label": "Open CU Student Portal (Magic-QR / Key)", "url": "https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec", "primary": true }
+      ],
+      "screenshots": [
+        { "title": "CU Portal Magic-QR Sign-In", "screenshot_slot_id": "SS-04", "caption": "Access graded lab PDFs and private assignment links safely." }
+      ],
+      "video_slot_id": "VID-C240-01"
+    },
+    {
+      "id": "chem416",
+      "code": "CHEM 416",
+      "title": "Instrumental Analysis",
+      "track_badge": "ATR-FTIR, GC-MS, UV-Vis & Spectral Signal Processing",
+      "repo_rule": "Use CU Student Portal for instrument packs + CoChem-BASE scripts (e.g., kk_atr_correct.py) for reproducible spectroscopy analysis.",
+      "summary": "Connects physical instrument principles (Nicolet iS50 diamond ATR-FTIR, UV-Vis, fluorescence, electrochemistry, chromatography, mass spectrometry) with reproducible digital signal processing and spectral verification.",
+      "checklist": [
+        "Sign in to the CU Student Portal via Magic-QR or Personal Access Key for instrument SOPs and authenticated links.",
+        "Export raw instrument CSVs (e.g., 0.5 cm^-1 diamond ATR-FTIR) and keep unedited L1 raw copies.",
+        "Fork ProfJJK-CoChem/CoChem-BASE to run scripts/kk_atr_correct.py and Python spectral diagnostics inside Codespaces.",
+        "Hash processed spectra with scripts/fact_ledger.py before attaching plots to your Canvas lab dossier."
+      ],
+      "links": [
+        { "label": "GitHub Account Signup", "url": "https://github.com/signup" },
+        { "label": "ProfJJK-CoChem/CoChem-BASE", "url": "https://github.com/ProfJJK-CoChem/CoChem-BASE" },
+        { "label": "CU Canvas Login", "url": "https://cumberland.instructure.com" },
+        { "label": "Open CU Student Portal (Magic-QR / Key)", "url": "https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec", "primary": true }
+      ],
+      "screenshots": [
+        { "title": "CU Portal Magic-QR & Lab Packs", "screenshot_slot_id": "SS-04", "caption": "Protected distribution of instrument SOPs and private Classroom links." },
+        { "title": "Port 8866 Voilà & Codespace CLI", "screenshot_slot_id": "SS-02", "caption": "Run reproducible Python spectroscopy scripts with zero local setup." }
+      ],
+      "video_slot_id": "VID-C416-01"
+    },
+    {
+      "id": "chem425",
+      "code": "CHEM 425",
+      "title": "Senior Seminar (Literature & Colloquium)",
+      "track_badge": "Capstone Presentation & Research Communication",
+      "repo_rule": "No local compute required; access seminar rubrics, literature templates, and colloquium milestones through the CU Student Portal and Canvas.",
+      "summary": "Capstone seminar integrating primary chemical literature synthesis, reproducibility checklists, oral presentation design, and Cumberland University Annual Research Colloquium preparation.",
+      "checklist": [
+        "Sign in to the CU Student Portal via your AES-256 Magic-QR card or Personal Access Key for individualized feedback.",
+        "Review seminar presentation rubrics, citation standards, and milestone deadlines in CU Canvas.",
+        "Submit your colloquium abstract and slides using the Cumberland University Colloquium portal before the campus deadline."
+      ],
+      "links": [
+        { "label": "CU Canvas Login", "url": "https://cumberland.instructure.com" },
+        { "label": "The Barely Bound Lab", "url": "https://sites.google.com/view/klaassen-lab" },
+        { "label": "Open CU Student Portal (Magic-QR / Key)", "url": "https://script.google.com/macros/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec", "primary": true }
+      ],
+      "screenshots": [
+        { "title": "CU Portal Magic-QR Sign-In", "screenshot_slot_id": "SS-04", "caption": "Access seminar milestone feedback and rubric sheets securely." }
+      ],
+      "video_slot_id": "VID-C103-01"
+    }
+  ]
+}
